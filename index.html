@@ -1,6 +1,6 @@
 <!--The MIT License
 
-Copyright 漏 2010-2023 three.js authors
+Copyright © 2010-2023 three.js authors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -33,12 +33,12 @@ THE SOFTWARE.
 #compare{color:#356460;font-size:12px;line-height:1.45}#switchLang{background:#fff;color:#15444b}#list div{display:flex;flex-direction:row-reverse;justify-content:space-between;gap:10px;line-height:1.4;padding:8px 0}#list span{text-align:right;max-width:60%}html[lang=en] #hud{font-size:12px}html[lang=en] .audio button{font-size:12px}html[lang=en] #audioPause button{font-size:11px}#meaning{overflow-wrap:anywhere}#word{font-size:min(5vw,29px)}
 @media(max-width:760px){header button{padding:8px 12px}#home{max-height:79%;padding:12px 15px}#compare{font-size:11px}#home label{margin:5px 0 3px}#home .audio{margin-top:8px}#home button{font-size:14px}#home .audio button{font-size:11px}#home .primary{font-size:16px}#home select{font-size:16px}#meaning{font-size:13px}#hud button{padding:8px}#dock button{font-size:13px}#home h1{font-size:22px}}
 @media(max-width:365px){strong{font-size:18px}header button{padding:8px}#hud{font-size:11px!important}}
-html[lang=en] #modes button{font-size:13px}html[lang=en] #modes button:nth-child(3){flex:1.3}#word{letter-spacing:.04em}.brand{display:grid;gap:3px}.studio{font:700 12px/1.2 system-ui;letter-spacing:1.5px;color:#123847;background:#fffde6e8;width:max-content;padding:3px 8px;border-radius:6px;text-shadow:none}header{align-items:flex-start}dialog small{letter-spacing:1px}@media(max-width:365px){.studio{font-size:10px}}@media(max-height:450px){.studio{display:inline-block}.brand{display:flex;align-items:center;gap:10px}}footer{margin-top:12px;font:12px/1.5 system-ui;color:#506065;text-align:center;text-wrap:balance}@media(max-width:760px){footer{font-size:11px;margin-top:9px}}</style></head><body><div id="app"><canvas id="world"></canvas><div id="veil"></div>
+html[lang=en] #modes button{font-size:13px}html[lang=en] #modes button:nth-child(3){flex:1.3}#word{letter-spacing:.04em}.brand{display:grid;gap:3px}.studio{font:700 12px/1.2 system-ui;letter-spacing:1.5px;color:#123847;background:#fffde6e8;width:max-content;padding:3px 8px;border-radius:6px;text-shadow:none}header{align-items:flex-start}dialog small{letter-spacing:1px}@media(max-width:365px){.studio{font-size:10px}}@media(max-height:450px){.studio{display:inline-block}.brand{display:flex;align-items:center;gap:10px}}footer{margin-top:12px;font:12px/1.5 system-ui;color:#506065;text-align:center;text-wrap:balance}@media(max-width:760px){footer{font-size:11px;margin-top:9px}}#store{bottom:4%;text-shadow:none;width:min(94%,470px);left:50%;transform:translateX(-50%);text-align:center;color:#163833;background:#fffdf3f7;padding:14px;border-radius:22px}#store div{display:flex;gap:5px;margin:9px 0}#store button{flex:1;font-size:14px;padding:11px 0;border-radius:12px;color:#22463f;background:#e7efe6}#store button[aria-pressed=true]{color:white;background:#147365}#store #use{width:100%;background:#ffd45b;padding:13px}#store span{font-size:12px;color:#47746b}#store{position:absolute;z-index:6}#names button:last-child{min-width:92px}body.show #world{pointer-events:auto;touch-action:none;cursor:grab}body.show #app{background:radial-gradient(#faf6cc,#88c3af)}body.show header{display:none}#gear{background:#12665e;color:white;white-space:nowrap;padding:12px 9px}#launch{display:flex;align-items:stretch;gap:7px}#launch #start{flex:1;margin:0;padding-inline:3px}#launch{margin-top:8px}@media(max-height:550px){#store{bottom:5%;max-height:90%;overflow:auto;left:auto;right:2%;transform:none;width:46%}#store button{font-size:12px}#store span{display:none}}</style></head><body><div id="app"><canvas id="world"></canvas><div id="veil"></div>
 <header><div class="brand"><strong>Word<i>Ride</i> · 词途</strong><div class="studio">Carey Studio</div></div><nav><button id="switchLang">EN</button> <button id="records">骑行记录</button></nav></header>
-<section id="home"><small id="route"></small><h1 id="map"></h1><select aria-label="主题地图" id="theme"></select><p id="compare"></p>
+<section hidden id="store"><label id="caption"></label><span>　左右拖动旋转</span><div id="names"></div><div id="cycles"></div><button id="use">选好啦，去试骑　→</button></section><section id="home"><small id="route"></small><h1 id="map"></h1><select aria-label="主题地图" id="theme"></select><p id="compare"></p>
 <label id="typeLabel">练习方式</label><div class="row" id="modes"><button>跟打</button><button>拼写</button><button>听写</button><button>词组</button></div>
 <label id="rideLabel">骑行模式</label><div class="row" id="levels"><button>自由骑行</button><button>极限逃亡</button></div>
-<div class="row audio"></div><p id="help"></p><button class="primary" id="start">开始骑行　→</button><footer></footer></section>
+<div class="row audio"></div><p id="help"></p><div id="launch"><button id="gear">车库</button><button class="primary" id="start">开始骑行　→</button></div><footer></footer></section>
 <section hidden id="ride"><div id="hud"><div class="row"><b id="count"></b><b id="speed"></b><b id="combo"></b><button id="pause">暂停</button></div><progress id="bar"></progress></div><div id="notice"></div>
 <div id="dock"><div id="word"></div><div id="meaning"></div><div class="row"><button id="sound">发音</button><input aria-label="英文输入" id="answer" placeholder="输入英文" lang="en" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button id="hint">提示</button></div></div></section>
 <dialog id="modal"><small>WORDRIDE　/　词途</small><h2 id="title"></h2><p id="summary"></p><div class="row audio" id="audioPause"></div><div id="list"></div><button class="primary" id="next"></button><div class="row"><button id="again">再骑一局</button><button id="back">返回首页</button></div><footer></footer></dialog></div>
@@ -65,7 +65,7 @@ const routes = [
 
 </script><script>
 const $=id=>document.getElementById(id),input=$('answer'),modal=$('modal')
-let mode=0,hard=0,theme=0,active=false,paused=false,review=false,queue=[],idx,correct,combo,best,missed,dirty,reveal,elapsed,gap,shield,peak,speed=0,dist=0,flash=0
+let mode=0,hard=0,theme=4,active=false,paused=false,review=false,queue=[],idx,correct,combo,best,missed,dirty,reveal,elapsed,gap,shield,peak,speed=0,dist=0,flash=0
 let data={rides:0,done:0,best:0,wrong:{}},persist=true
 try{data=JSON.parse(localStorage.wordride1||'null')||data}catch{persist=false}
 function save(){try{localStorage.wordride1=JSON.stringify(data)}catch{persist=false}}
@@ -106,7 +106,7 @@ function clue(w,z){
  return (review||mode===1)&&!reveal?item[1].replace('_','_____'):item[0]
 }
 function settings(){
- const r=routes[theme]
+ $('theme').selectedIndex=theme;$('gear').textContent=tr('车库','Garage');const r=routes[theme]
  $('route').textContent='ROUTE  0'+(theme+1)+'   /   '+tr(r.name,titles[theme])
  $('map').textContent=tr(r.map,maps[theme])
  $('app').style.setProperty('--sky',r.sky);$('app').style.setProperty('--light',r.light)
@@ -122,7 +122,7 @@ $('theme').onchange=e=>{theme=e.target.selectedIndex;settings()}
 function fit(){let v=window.visualViewport;$('app').style.height=(v?.height||innerHeight)+'px';window.resizeScene?.()}
 window.visualViewport?.addEventListener('resize',fit);window.onresize=fit;fit()
 function start(retry=false){
- review=retry
+ window.resetCourse?.();review=retry
  queue=retry?Object.entries(retry==='round'?missed:data.wrong):routes[theme].words.filter(([w])=>w.includes(' ')===(mode===3))
  for(let i=queue.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
  queue=queue.slice(0,10);if(!queue.length)return
@@ -282,8 +282,8 @@ requestAnimationFrame(tick)
 const T=THREE,renderer=new T.WebGLRenderer({canvas:$('world'),alpha:true,antialias:true})
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(49,1,.1,180)
-scene.add(new T.HemisphereLight(0xfff9ef,0xaab5d2,1.9))
-let sun=new T.DirectionalLight(0xffefd3,2);sun.position.set(7,10,-4);scene.add(sun)
+scene.add(new T.HemisphereLight(0xfff9ec,0xafcadc,1.53))
+let sun=new T.DirectionalLight(0xffe7b6,2.15);sun.position.set(7,10,-4);scene.add(sun)
 let bike=new T.Group(),land=new T.Group(),moving=[],legs=[],wheels=[]
 scene.add(bike,land)
 const cube=new T.BoxGeometry(),gem=new T.DodecahedronGeometry(1),cone=new T.ConeGeometry(1,1,7),materials={}
@@ -297,31 +297,283 @@ function rod(a,b,c,r=.05){
  const v=new T.Vector3(...a),w=new T.Vector3(...b),mid=v.clone().lerp(w,.5)
  let m=box(bike,c,...mid.toArray(),r,r,v.distanceTo(w));m.lookAt(w);return m
 }
-let tire=new T.TorusGeometry(.34,.041,7,30)
-for(let s of [-1,1]){
- let z=s*.58,g=new T.Group();bike.add(g);g.position.set(0,.38,z);wheels.push(g)
- mesh(g,tire,ink,0,0,0).rotation.y=Math.PI/2
- for(let j=0;j<6;j++)box(g,0x9eaabb,0,0,0,.014,.65,.014).rotation.x=j*Math.PI/6
- rod([0,.38,z],[0,.38,0],red);rod([0,.38,z],[0,.89,-.43],red);rod([0,.38,z],[0,.88,.15],red)
- rod([0,.89,-.43],[0,1.04,-.51],ink)
- rod([0,1.04,-.51],[s*.33,1.04,-.51],ink)
- rod([s*.215,1.38,-.24],[s*.34,1.11,-.15],0xe95128,.145)
- rod([s*.34,1.11,-.15],[s*.33,1.04,-.51],cream,.1)
- legs.push([s,box(bike,ink,0,0,0,.17,.18,.48),box(bike,0x335171,0,0,0,.126,.13,.42),box(bike,cream,0,0,0,.15,.105,.26)])
+let who=0,ride=0,garage=false,turn=2.56,radius=.38
+try{let a=JSON.parse(localStorage.valleyGear);if([0,1,2,3].includes(a[0])&&[0,1,2,3,4].includes(a[1]))[who,ride]=a}catch{}
+const ring=new T.TorusGeometry(1,.028,5,32),round=new T.IcosahedronGeometry(1,1)
+const tires=[.052,.021,.035,.033,.046].map((a,i)=>new T.TorusGeometry((i===4?.278:.38)-a,a,8,36))
+const fur=0x11131a,gold=0xffbf33
+const tailPath=new T.CatmullRomCurve3([[0,0,0],[.17,.11,.22],[.315,.24,.54],[.335,.37,.89],[.22,.61,1.02],[.065,.705,.94]].map(a=>new T.Vector3(...a)))
+const tailGeo=new T.TubeGeometry(tailPath,25,.063,8,false),band=new T.CylinderGeometry(.262,.236,.093,18)
+let tail,cloak
+function build(){
+ tail=cloak=null;
+ bike.clear();bike.rotation.set(0,0,0);bike.position.set(0,0,0);bike.updateMatrixWorld()
+ legs=[];wheels=[]
+ let mt=ride===0,road=ride===1,retro=ride===2,city=ride===3,bmx=ride===4
+ let paint=[0xe55823,0x008dba,0x579d84,0x3c4771,0xffaf14][ride],metal=0xbfc9c5,leather=retro?0x873f22:ink
+ let shirt=[0x167967,0xffbb32,0x4469aa,0x252747][who],skin=[0xe39968,0xffc399,0xfffdf5,0xe59663][who]
+ const oval=(...a)=>mesh(bike,round,...a),R=(a,b,c=ink,w=.037)=>rod(a,b,c,w)
+ radius=bmx?.278:.38
+ let length=bmx?.48:.59,bar=road?.99:retro||bmx?1.14:1.06,wide=road?.235:.34
+ let seat=[0,.89,.14],rear=[0,radius,length],head=[0,bmx?.69:.89,-.45],crank=[0,.365,0]
+ for(let q of [-1,1]){
+ let z=q*length,g=new T.Group();bike.add(g);g.position.set(0,radius,z);wheels.push(g)
+ mesh(g,tires[ride],0x1b2630,0,0,0).rotation.y=Math.PI/2
+ let d=radius-(bmx?.082:.066)
+ mesh(g,ring,retro?cream:road?ink:metal,0,0,0,d,d,d).rotation.y=Math.PI/2
+ for(let j=0;j<8;j++)box(g,bmx?ink:metal,0,0,0,.009,d*2,.01).rotation.x=j*Math.PI/8
+ R([-.083,radius,z],[.083,radius,z],ink,.06)
+ R([q*.065,radius,length],seat,paint);R([q*.065,radius,length],crank,paint)
+ R([q*.064,radius,-length],head,mt?ink:paint,mt?.061:.034)
+ if(mt)R([q*.038,.57,-.54],[q*.016,.75,-.484],0xe3bc6a,.065)
+ R([0,bar,-.54],[q*wide,bar,-.54],metal)
+ if(road){R([q*wide,bar,-.54],[q*wide,.87,-.62]);R([q*wide,.87,-.62],[q*wide,.82,-.48])}
+ if(bmx)R([0,.94,-.52],[q*wide,bar,-.54])
+ R([q*(wide-.09),bar,-.54],[q*(wide+.05),bar,-.54],leather,.054)
+ if(city){R([q*.06,radius,length],[q*.08,.82,.68]);box(bike,0xaa6336,q*.14,.69,.54,.16,.31,.32);box(bike,0xe7b56d,q*.14,.806,.54,.18,.075,.34)}
+ let warrior=who===3;let hand=[q*wide,bar,-.54],elbow=[q*(warrior?.415:.345),1.12,-.185]
+ if(warrior){
+ oval(skin,q*.335,1.398,-.21,.164,.158,.168)
+ oval(skin,q*.388,1.259,-.198,.144,.183,.142).rotation.z=q*.34
+ R(elbow,hand,skin,.143)
+ oval(skin,q*.411,1.107,-.245,.112,.111,.128)
+ R([q*(wide*.48+.415*.52),bar*.48+.582,-.355],hand,gold,.168)
+ }else{R([q*.18,1.38,-.22],elbow,shirt,.158);R(elbow,hand,skin,.111);}oval(leather,...hand,.083,.08,.09)
+ if(warrior){let thigh=oval(skin,0,0,0,.135,.138,.3);mesh(thigh,round,shirt,0,0,-.45,1.055,1.08,.78);mesh(thigh,round,gold,0,0,-.06,1.04,1.05,.14);legs.push([q,thigh,box(bike,shirt,0,0,0,.16,.16,.42),box(bike,shirt,0,0,0,.175,.115,.26),box(bike,ink,0,0,0,.034,.04,.17),box(bike,ink,0,0,0,.16,.032,.09)])}else legs.push([q,box(bike,ink,0,0,0,.16,.185,.48),box(bike,0x334659,0,0,0,.122,.135,.42),box(bike,cream,0,0,0,.15,.105,.26),box(bike,ink,0,0,0,.034,.04,.17),box(bike,ink,0,0,0,.16,.032,.09)])
+ }
+ R(crank,head,paint,mt?.093:.058);R(crank,seat,paint,.052);R(rear,crank,ink,.022)
+ R([0,retro?.53:bmx?.66:.8,.095],head,paint,.05);R(head,[0,bar,-.54],ink,.044)
+ if(retro){box(bike,0xd29553,0,1,-.76,.47,.25,.31);for(let j of [.92,1,1.1])box(bike,0xffd491,0,j,-.76,.49,.023,.33)}
+ if(city)box(bike,metal,0,.835,.55,.24,.03,.48)
+ mesh(bike,ring,ink,.105,.365,0,.11,.11,.11).rotation.y=Math.PI/2
+ R([-.12,.365,0],[.12,.365,0],metal,.049)
+ oval(leather,0,.907,.12,.15,.06,.21)
+ oval(ink,0,.99,.09,.25,.17,.205)
+ oval(shirt,0,1.26,-.073,who===3?.385:.319,.384,.234).rotation.x=-.52
+ oval(cream,0,1.47,-.21,.28,.094,.22)
+ let cat=who===2,queen=who===3,human=who<2,hair=who?0xb02326:0xd23a13
+ oval(skin,0,1.76,-.32,human?.286:.36,human?.316:.33,.301)
+ for(let q of [-1,1]){
+ oval(ink,q*.116,1.757,-.593,.034,.056,.024);oval(0xffffff,q*.116,1.779,-.614,.011,.014,.009)
+ oval(0xf68471,q*.18,1.684,-.552,.052,.022,.024)
+ if(human){
+ oval(skin,q*.272,1.744,-.302,.057,.075,.061)
+ oval(hair,q*.24,1.868,-.349,.073,.137,.154)
+ box(bike,hair,q*.112,1.837,-.59,.088,.022,.016).rotation.z=q*.09
+ }else if(cat){
+ mesh(bike,cone,fur,q*.229,2.016,-.305,.152,.325,.14).rotation.z=-q*.22
+ mesh(bike,cone,0xe97460,q*.232,2.027,-.364,.094,.214,.096).rotation.z=-q*.22
+ oval(0xffffff,q*.055,1.662,-.595,.08,.064,.044)
+ for(let k=0;k<2;k++)R([q*.156,1.646+k*.044,-.59],[q*.387,1.6+k*.105,-.52],ink,.009)
+ }else{
+ const silver=0xf8eee8
+ oval(silver,q*.276,1.835,-.253,.121,.236,.205)
+ oval(silver,q*.151,1.998,-.433,.213,.105,.166).rotation.z=-q*.45
+ box(bike,0x392432,q*.117,1.844,-.594,.107,.018,.016).rotation.z=q*.055
+ R([0,1.637,-.601],[q*.046,1.643,-.602],0x692e29,.014)
+ R([q*.043,1.643,-.602],[q*.081,1.664,-.599],0x692e29,.014)
+ mesh(bike,cone,0xfff9ed,q*.054,1.633,-.602,.012,.022,.009).rotation.x=Math.PI
+ for(let j=0;j<6;j++)oval(j===4?gold:j%2?silver:0xdacfd3,q*(.245+.018*Math.sin(j*3)),1.686-.073*j,-.462,.069,j===4?.043:.094,.071).rotation.z=q*(j%2?.39:-.39)
+ R([0,1.36,-.33],[q*.18,1.446,-.375],gold,.026)
+ }
+ }
+ if(human){
+ oval(hair,0,1.828,-.217,.308,.294,.288)
+ for(let j=0;j<6;j++)oval(j%2?hair:0xe84922,(j-2.5)*.085,1.965+.025*Math.sin(j),-.475,.085,.135,.119).rotation.z=.44
+ if(who===1){oval(0xffcd47,0,1.943,.06,.125,.11,.12);for(let j=0;j<4;j++)oval(hair,.043*j,1.951-j*.125,.18+j*.065,.136-j*.015,.184,.125)}
+ else for(let j=-2;j<3;j++)oval(hair,j*.095,1.785,-.028,.106,.105,.105)
+ oval(who?0x244d62:0xffcf42,0,2.064,-.304,.33,.174,.326)
+ for(let q of [-1,1])oval(ink,q*.107,2.218,-.31,.028,.017,.134)
+ }else if(cat){
+ oval(0xee8989,0,1.705,-.642,.042,.028,.024)
+ oval(fur,0,1.88,-.242,.374,.246,.296)
+ oval(fur,.232,1.858,-.406,.119,.157,.117)
+ oval(fur,-.216,1.907,-.404,.125,.113,.135)
+ oval(fur,-.185,1.692,-.125,.111,.098,.086)
+ tail=new T.Group();bike.add(tail);tail.position.set(.04,1.02,.2)
+ mesh(tail,tailGeo,fur,0,0,0);ball(tail,fur,.065,.705,.94,.064,.064,.064)
+ }else{
+ oval(0xf3e7e2,0,1.854,-.19,.356,.318,.289)
+
+ mesh(bike,band,gold,0,2.079,-.31,1.22,1.08,1.22)
+ for(let j=0;j<8;j++){
+ let a=j*Math.PI/4,x=.266*Math.sin(a),z=-.31+.266*Math.cos(a),h=j%2?.14:.21
+ mesh(bike,cone,gold,x,2.09+h*.5,z,.098,h,.098)
+ oval(0xffe697,x,2.09+h,z,.026,.026,.026)
+ }
+ for(let q of [-1,1])oval(0xc43b75,0,2.105,-.31+q*.317,.049,.069,.026)
+ oval(gold,0,1.478,-.432,.079,.079,.046)
+ oval(0xb73f85,0,1.478,-.476,.045,.046,.023)
+ cloak=new T.Group();bike.add(cloak);cloak.position.set(0,1.477,-.053)
+ for(let j=-4;j<=4;j++){
+ let x=j*.065,y=-.32+.006*j*j,z=.65-.009*j*j
+ let from=[j*.049,0,0],to=[x,y,z],p=new T.Vector3(...from),v=new T.Vector3(...to)
+ let fold=box(cloak,j%2?0x8d132a:0xb41c39,...p.clone().lerp(v,.5).toArray(),.081,.06,p.distanceTo(v));fold.lookAt(v)
+ ball(cloak,gold,x,y,z,.055,.04,.045)
+ }
+ for(let s of [-1,1]){
+ let leaf=ball(cloak,gold,s*.057,-.094,.32,.05,.031,.122)
+ leaf.rotation.order='XZY';leaf.rotation.x=.46;leaf.rotation.y=-s*.61
+ }
+ oval(0xe7b456,0,1.46,-.095,.334,.084,.211)
+ }
+ if(human)for(let q of [-1,1])R([0,1.62,-.6],[q*.048,1.634,-.593],0x883e37,.013)
+ if(!queen){box(bike,who===1?0x23545b:0x994428,0,1.275,.17,.408,.425,.205).rotation.x=-.48
+ box(bike,who===1?0x328675:0xef883b,0,1.25,.281,.34,.2,.085).rotation.x=-.48
+ box(bike,cream,0,1.263,.334,.114,.039,.025)}
+ bike.traverse(o=>{o.castShadow=true;o.receiveShadow=true})
 }
-rod([0,.38,0],[0,.9,.15],red)
-ball(bike,ink,0,.96,.13,.29,.2,.23)
-ball(bike,0xff6324,0,1.25,-.06,.346,.43,.25).rotation.x=-.55
-ball(bike,cream,0,1.64,-.34,.226,.26,.225)
-ball(bike,ink,0,1.69,-.29,.254,.23,.237)
-ball(bike,0xffbe24,0,1.82,-.35,.29,.185,.302)
-for(let s of [-1,1])box(bike,ink,s*.085,1.974,-.35,.04,.019,.19)
-box(bike,0x116461,0,1.31,.182,.46,.47,.23).rotation.x=-.48
-box(bike,0x25a69b,0,1.28,.31,.38,.23,.09).rotation.x=-.48
-box(bike,cream,0,1.31,.36,.18,.045,.025)
-ball(bike,0x3d4350,0,.003,.03,.37,.009,1.14)
+build()
+const valley=new T.Scene();let valleyMode=true;valley.add(new T.HemisphereLight(0xfff9ec,0xafcadc,1.53),sun)
+scene.add(new T.DirectionalLight(0xffefd3,2));const {sin,cos,abs,max,min}=Math,V=T.Vector3
+let seed=932,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),pick=a=>a[Math.floor(rand()*a.length)]
+const X=s=>4*sin(s*.095)+2.8*sin(.17*s-1),Y=s=>.6*cos(s*.15)+.45*sin(.25*s)+1.5
+const river=(x,s)=>abs(s-19+x*.57+sin(x*.35)*1.2)
+const height=(x,s)=>{
+ let d=abs(x-X(s)),u=max(0,d-2),v=river(x,s)
+ let m=Y(s)+u*(.19+.14*cos(s*.25)+.14*sin(x*.52+s*.14))+.38*sin(x*.9+s*.44)*min(1,u*.3)
+ return m*min(1,max(0,(v-3)/3))-.35*max(0,1-v/5)
+}
+valley.fog=new T.FogExp2(0xd6eced,.018)
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
+sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.normalBias=.032
+Object.assign(sun.shadow.camera,{left:-27,right:27,top:27,bottom:-27,near:1,far:105});sun.shadow.camera.updateProjectionMatrix()
+valley.add(sun.target);bike.traverse(o=>{o.castShadow=true;o.receiveShadow=true})
+const batch=new Map(),obj=new T.Object3D(),col=new T.Color()
+function add(g,c,x,y,s,a,b,d,ry=0,rx=0,rz=0){
+ obj.position.set(x,y,-s);obj.rotation.set(rx,ry,rz);obj.scale.set(a,b,d);obj.updateMatrix()
+ if(!batch.has(g))batch.set(g,[])
+ batch.get(g).push([obj.matrix.clone(),c])
+}
+const rock=new T.IcosahedronGeometry(1),fir=new T.CylinderGeometry(.07,1,1,8),grass=new T.ConeGeometry(1,1,3),wood=0x77503d
+function tree(x,s,h){
+ let y=height(x,s)-.23
+ add(cube,wood,x,y+h*.26,s,h*.055,h*.58,h*.055)
+ let color=pick([[0x164940,0x24604b,0x3c7854,0x609852],[0x153b39,0x21564c,0x326b58,0x468361],[0x274836,0x42673c,0x749541,0x92aa47]])
+ for(let j=0;j<4;j++){
+ let w=h*(.2-.029*j)*(1+.15*sin(x*7+j))
+ add(fir,color[j],x,y+h*(.38+.158*j),s,w,h*(.42-.025*j),w,rand());if(abs(x-X(s))<12)for(let k=0;k<5;k++){let a=k*1.256+j*2.1+x;add(fir,color[j],x+w*.51*sin(a),y+h*(.325+.155*j+.026*cos(a*4)),s+w*.51*cos(a),w*.48,h*.205,w*.49,a,.27)}
+ }
+}
+let positions=[],colors=[]
+function tri(a,b,c,color){
+ positions.push(...a,...b,...c);col.set(color);for(let k=0;k<3;k++)colors.push(col.r,col.g,col.b)
+}
+function strip(a,b,c,d,color){tri(a,b,c,color);tri(c,b,d,color)}
+let prev
+for(let j=-24;j<245;j++){
+ let s=j*.65,row=[]
+ for(let i=-54;i<=54;i++){
+ let x=i*.7+rand()*.34,t=s+rand()*.28,y=height(x,t)
+ row.push([x,y,-t])
+ if(prev&&i>-54){
+ let k=i+54
+ strip(prev[k-1],prev[k],row[k-1],row[k],river(x,t)<4.8?0xc3b78b:sin(x*.36+t*.24)+cos(t*.51)>0?0x97bb61:0x87af5b)
+ }
+ }
+ prev=row
+}
+function point(s,dx=0,dy=0){return [X(s)+dx,Y(s)+dy,-s]}
+for(let j=-60;j<560;j++){
+ let s=j*.25,bridge=s>=10&&s<27
+ let r=bridge?1.72:1.56+.04*sin(s*3)
+ strip(point(s,-r,.083),point(s,r,.083),point(s+.25,-r,.083),point(s+.25,r,.083),bridge?pick([0xb77a4d,0xe7b77b,0xc98f5d]):0xe5bf82)
+ for(let q of [-1,1]){
+ if(bridge){
+ let x=X(s)+q*1.58
+ if(!(j%5))add(cube,wood,x,Y(s)-.45,s,.13,2.85,.13)
+ for(let a of [.48,.93])add(cube,0x935531,x,Y(s)+a,s,.105,.1,.38,-Math.atan((X(s+.1)-X(s))*10))
+ }else{
+ if(rand()<.55)add(rock,0xc99e69,X(s)+q*(.8+rand()*.7),Y(s)+.09,s,.035+rand()*.13,.013,.07)
+ }
+ }
+}
+let ground=new T.BufferGeometry()
+for(let [n,a] of [['position',positions],['color',colors]])ground.setAttribute(n,new T.Float32BufferAttribute(a,3))
+ground.computeVertexNormals()
+let meadow=new T.Mesh(ground,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));meadow.receiveShadow=true;valley.add(meadow)
+let lake=box(valley,0x3fbfb4,0,.05,-63,103,.1,160);lake.receiveShadow=true
+for(let i=0;i<600;i++){
+ let x=rand()*70-35,s=19-x*.57-sin(x*.35)*1.2+rand()*6-3
+ add(cube,pick([0x9ce6cb,0x67d7ca,0xeaffdf]),x,.114,s,rand()*.63,.008,.036,-.48)
+}
+for(let i=0;i<950;i++){
+ let x=rand()*69-34,s=rand()*137-10,d=abs(x-X(s)),v=river(x,s)
+ if((s>81&&s<98&&abs(x-X(98))<15)||(x<0&&x>-17&&s<4)||d<3.8||v<5||x>0&&s<9||abs(x+6)<5&&abs(s-30)<5)continue
+ tree(x,s,2.5+rand()*5)
+}
+for(let i=0;i<700;i++){
+ let x=rand()*58-29,s=rand()*133-10,y=height(x,s),d=abs(x-X(s))
+ if(d<2.9||y<-.1)continue
+ let a=min((d-2)*.55,.19+rand()**3*3)
+ add(rock,pick([0x76827c,0x9c9c88,0x75776b,0x545e61]),x,y-.13,s,a,a*(.5+rand()),a*.82,rand()*5,rand())
+}
+for(let i=0;i<8300;i++){
+ let s=rand()*121-8,x=X(s)+(rand()<.5?-1:1)*(1.72+rand()**2*10),y=height(x,s)
+ if(y<.23)continue
+ let h=.09+rand()*.31
+ add(grass,pick([0x739c38,0xbac949,0x527b37,0xacc94e]),x,y+h*.38,s,.042,h,.05,rand()*4,0,rand()*.88-.44)
+ if(i%7===0)add(rock,pick([0xffdb42,0xfffae7,0xf5a843]),x,y+h*.86,s,.056,.058,.06)
+}
+for(let q of [-1,1])for(let j=0;j<25;j++){
+ let s=j*7-5,x=q*(29+rand()*13),a=11+rand()*19
+ add(rock,0x506970,x,2,s,16,a,17,rand())
+ add(cone,0x586c76,x,9,s,19,a*1.7,18,rand())
+}
+for(let j=0;j<15;j++){let x=rand()*90-45;add(rock,0x718997,x,0,137,19,19+rand()*28,23,rand())}
+function cabin(x,s){
+ let y=height(x,s)
+ add(cube,0xb06235,x,y+.65,s,4,3.7,3)
+ for(let q of [-1,1]){
+ add(cube,0x354555,x+q*1.12,y+2.85,s,2.8,.2,4,0,0,-q*.56)
+ add(cube,0xffcb61,x+q*1.2,y+1.55,s-1.53,.66,.8,.12)
+ }
+ add(cube,wood,x,y+.9,s-1.55,.86,1.95,.1)
+ add(cube,0x826f61,x+1,y+3.45,s,.5,1.8,.46)
+}
+cabin(-6,30);cabin(10,54)
+for(let s of [5,32,51,74,92]){
+ let x=X(s)-2,y=Y(s)
+ add(cube,wood,x,y+.74,s,.1,1.6,.1)
+ add(cube,0xe07a22,x,y+1.4,s,.85,.35,.12)
+ for(let q of [-1,1])add(cube,cream,x+.09,y+1.4+q*.066,s-.07,.25,.055,.03,0,0,-q*.53)
+}
+let wind={value:0}
+for(let [g,items] of batch){
+ let mat=new T.MeshLambertMaterial()
+ if(g===grass)mat.onBeforeCompile=shader=>{shader.uniforms.wind=wind;shader.vertexShader='uniform float wind;\n'+shader.vertexShader.replace('#include <project_vertex>','transformed.x+=max(0.,position.y)*2.4*sin(wind+instanceMatrix[3].x*.7+instanceMatrix[3].z*.44);\n#include <project_vertex>')}
+ let m=new T.InstancedMesh(g,mat,items.length)
+ items.forEach(([a,c],i)=>{m.setMatrixAt(i,a);m.setColorAt(i,col.set(c))});m.castShadow=g!==grass;m.receiveShadow=true;valley.add(m)
+}
+const room=new T.Scene(),key=new T.DirectionalLight(0xffeed4,2.3)
+key.position.set(3,6,-4);room.add(key,new T.HemisphereLight(0xfffbea,0xd0edea,1.72))
+key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.1,far:20});key.shadow.camera.updateProjectionMatrix();key.shadow.normalBias=.012
+mesh(room,new T.CylinderGeometry(1.32,1.36,.105,56),0xffffdf,0,-.054,0).receiveShadow=true
+mesh(room,new T.CylinderGeometry(1.345,1.31,.055,56),0x226654,0,-.133,0)
+const people=['Finn','Jane','Momo','Queen Yaya'],vehicles=['山地','公路','复古','城市','BMX']
+function refresh(){
+ $('caption').textContent=people[who]+'  /  '+vehicles[ride]
+ for(let id of ['names','cycles'])Array.from($(id).children).forEach((el,i)=>el.setAttribute('aria-pressed',i===(id==='names'?who:ride)))
+}
+for(let [id,arr] of [['names',people],['cycles',vehicles]])arr.forEach((n,i)=>{
+ let el=document.createElement('button');el.textContent=n;$(id).append(el)
+ el.onclick=()=>{if(id==='names'){who=i} else ride=i;build();refresh()}
+})
+function showroom(on){
+ garage=on;document.body.classList.toggle('show',on)
+ $('store').hidden=!on;$('home').hidden=on;vehicles.splice(0,5,...(en?['MTB','Road','Retro','City','BMX']:['山地','公路','复古','城市','BMX']))
+ Array.from($('cycles').children).forEach((el,i)=>el.textContent=vehicles[i])
+ $('store').querySelector('span').textContent=tr('　拖动旋转',' · Drag to rotate')
+ $('use').textContent=tr('保存并返回','Save and return')
+ if(on){room.add(bike);turn=2.56;refresh()}
+ else{scene.add(bike);try{localStorage.valleyGear=JSON.stringify([who,ride])}catch{}}
+}
+$('gear').onclick=()=>showroom(true);$('use').onclick=()=>{showroom(false)}
+let dragX
+$('world').onpointerdown=e=>{if(garage){dragX=e.clientX;$('world').setPointerCapture(e.pointerId)}}
+$('world').onpointermove=e=>{if(garage&&$('world').hasPointerCapture(e.pointerId)){turn+=(e.clientX-dragX)*.014;dragX=e.clientX}}
 window.drawMap=()=>{
- land.clear();moving=[]
+ if(valleyMode!==(theme===4))pos=5;valleyMode=theme===4;if(valleyMode)return;land.clear();moving=[]
  let {leaf,light}=routes[theme],city=[2,5,7].includes(theme),sea=!theme
  scene.fog=new T.Fog(light,9,66)
  box(land,sea?0x32b7cc:theme===3?0xffffff:0x95c96d,0,-.16,-35,220,.2,110)
@@ -364,12 +616,26 @@ window.resizeScene=()=>{
  let w=$('app').clientWidth,h=$('app').clientHeight
  renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()
 }
-drawMap();resizeScene()
-let pos=0,lastFrame=0
+resizeScene()
+let pos=5,lastFrame=0;drawMap();window.resetCourse=()=>{pos=0}
 function animate(t){
  requestAnimationFrame(animate)
  let dt=Math.min(.1,(t-lastFrame)/1000);lastFrame=t
- if(!paused)pos+=dt*(active?speed:2.6)
+ let time=t/1000;wind.value=time*2
+ let parent=garage?room:valleyMode?valley:scene
+ if(bike.parent!==parent)parent.add(bike)
+ if(!garage&&!paused){
+ if(valleyMode){let goal=active?98*(idx+Math.min(.99,peak/Math.max(1,queue[idx]?.[0].length||1)))/queue.length:5
+ pos+=Math.min(1,dt*3)*(goal-pos)}
+ else pos+=dt*(active?speed:2.6)}
+ if(tail)tail.rotation.y=.21*sin(time*2+pos*.22);if(cloak)cloak.rotation.x=.045*sin(time*4)-(active?speed:0)*.02
+ if(garage){bike.position.set(0,0,0);bike.rotation.set(0,turn,0)}
+ else if(valleyMode){
+ let yaw=-Math.atan((X(pos+.2)-X(pos-.2))/.4)
+ bike.position.set(...point(pos,0,.103));bike.rotation.order='YXZ';bike.rotation.y=yaw;bike.rotation.x=Math.atan((Y(pos+.2)-Y(pos-.2))/.4)
+ bike.rotation.z=.024*sin(pos*3)+speed*.018*(X(pos+3)+X(pos-3)-2*X(pos))
+ 
+ }else{bike.position.set(0,0,0);bike.rotation.set(0,0,0)
  moving.forEach((g,i)=>g.position.z=10-((i*4+88-pos%88)%88))
  let tight=innerWidth<=760||innerHeight<=590
  let h=$('app').clientHeight,w=$('app').clientWidth
@@ -379,16 +645,36 @@ function animate(t){
  cam.lookAt(0,1,0)
  cam.setViewOffset(w,h,active||tight?0:-w*.18,(h-avail)*.47-(active?h*.055:tight?15:h*.095),w,h)
  bike.rotation.z=Math.sin(pos*3)*.038
- for(let wheel of wheels)wheel.rotation.x=-pos/.34
- for(let [s,u,l,f] of legs){
+}
+for(let wheel of wheels)wheel.rotation.x=-pos/radius
+ for(let [s,u,l,f,arm,pedal] of legs){
  let a=pos*1.8+(s>0?Math.PI:0)
- f.position.set(s*.18,.33+.17*Math.cos(a),-.17*Math.sin(a))
+ f.position.set(s*.18,.433+.17*Math.cos(a),-.17*Math.sin(a))
+ pedal.position.copy(f.position);pedal.position.y-=.068
+ arm.position.set(s*.112,.365+.085*Math.cos(a),-.085*Math.sin(a));arm.rotation.x=a+Math.PI/2
  let hip=new T.Vector3(s*.17,.95,.1),k=new T.Vector3(s*.2,.65+.11*Math.cos(a),-.24-.13*Math.sin(a))
- for(let [m,start,end] of [[u,hip,k],[l,k,f.position]]){m.position.copy(start).lerp(end,.5);m.scale.z=start.distanceTo(end)+.04;m.lookAt(end)}
+ for(let [m,start,end] of [[u,hip,k],[l,k,f.position]]){m.position.copy(start).lerp(end,.5);m.scale.z=(start.distanceTo(end)+.04)*(who===3&&m===u?.62:1);m.lookAt(bike.localToWorld(end.clone()))}
  }
- renderer.render(scene,cam)
+
+ if(garage){
+ let w=renderer.domElement.clientWidth,h=renderer.domElement.clientHeight,side=h<=550
+ let top=side?15:73,bottom=side?10:h-$('store').getBoundingClientRect().top
+ let distance=max(3.78,3.55*h/max(105,h-top-bottom),3.25*h/(side?w*.51:w))
+ cam.position.set(0,1.17+distance*.21,distance);cam.lookAt(0,1.16,0)
+ cam.setViewOffset(w,h,side?w*.235:0,(bottom-top)*.5,w,h)
+ key.position.z=who===3?4:-4;renderer.render(room,cam);return
+ }
+
+ if(!valleyMode){renderer.render(scene,cam);return}
+ let x=X(pos),y=Y(pos),h=$('app').clientHeight,w=$('app').clientWidth,tight=w<=760||h<=590
+ let bottom=active?$('dock').offsetHeight+12:tight?$('home').offsetHeight+14:0
+ let r=active?6.1:9.5
+ let d=r*max(1,h*.63/max(115,h-bottom))
+ cam.position.set(X(pos-4)+(active?.4:3),y+d*(active?.41:.68),-pos+d)
+ cam.lookAt(X(pos+2)*.7+x*.3,y+1.1,-pos-2)
+ cam.setViewOffset(w,h,active||tight?0:-w*.18,bottom*.47-(active?28:tight?26:0),w,h)
+ sun.position.set(x+20,y+32,-pos+9);sun.target.position.set(x,y,-pos-7)
+ renderer.render(valley,cam)
 }
 requestAnimationFrame(animate)
-})()
-
-</script></body></html>
+})()</script></body></html>
