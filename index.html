@@ -30,11 +30,14 @@ THE SOFTWARE.
 @media(max-width:760px),(max-height:590px){header{top:2%}strong{font-size:23px}#home{top:auto;left:50%;transform:translateX(-50%);bottom:2%;padding:15px;max-height:72%}h1{font-size:24px;margin:0 0 6px}label{margin:7px 0 4px}small{font-size:11px}.primary{padding:11px;margin-top:9px}#home button,#home select{padding-block:9px}#home p{margin-top:6px;font-size:12px}}
 @media(max-height:550px){#dock{bottom:1%;padding:7px}#word{font-size:19px}#meaning{margin:1px 0;font-size:13px}#hud{top:1%;padding:3px;font-size:12px}#hud button{padding:6px 10px}#dock button,input{padding:8px}}
 .audio{margin-top:12px;gap:5px}.audio button,#home .audio button{font-size:13px;padding:9px 1px;border-radius:10px}.audio button.on{background:#d9efe7;color:#116453}
-</style></head><body><div id="app"><canvas id="world"></canvas><div id="veil"></div>
-<header><strong>Word<i>Ride</i> · 词途</strong><button id="records">骑行记录</button></header>
-<section id="home"><small id="route"></small><h1 id="map"></h1><select aria-label="主题地图" id="theme"></select>
-<label>练习方式</label><div class="row" id="modes"><button>跟打</button><button>拼写</button><button>听写</button><button>词组</button></div>
-<label>骑行模式</label><div class="row" id="levels"><button>自由骑行</button><button>极限逃亡</button></div>
+#compare{color:#356460;font-size:12px;line-height:1.45}#switchLang{background:#fff;color:#15444b}#list div{display:flex;flex-direction:row-reverse;justify-content:space-between;gap:10px;line-height:1.4;padding:8px 0}#list span{text-align:right;max-width:60%}html[lang=en] #hud{font-size:12px}html[lang=en] .audio button{font-size:12px}html[lang=en] #audioPause button{font-size:11px}#meaning{overflow-wrap:anywhere}#word{font-size:min(5vw,29px)}
+@media(max-width:760px){header button{padding:8px 12px}#home{max-height:79%;padding:12px 15px}#compare{font-size:11px}#home label{margin:5px 0 3px}#home .audio{margin-top:8px}#home button{font-size:14px}#home .audio button{font-size:11px}#home .primary{font-size:16px}#home select{font-size:16px}#meaning{font-size:13px}#hud button{padding:8px}#dock button{font-size:13px}#home h1{font-size:22px}}
+@media(max-width:365px){strong{font-size:18px}header button{padding:8px}#hud{font-size:11px!important}}
+html[lang=en] #modes button{font-size:13px}html[lang=en] #modes button:nth-child(3){flex:1.3}#word{letter-spacing:.04em}</style></head><body><div id="app"><canvas id="world"></canvas><div id="veil"></div>
+<header><strong>Word<i>Ride</i> · 词途</strong><nav><button id="switchLang">EN</button> <button id="records">骑行记录</button></nav></header>
+<section id="home"><small id="route"></small><h1 id="map"></h1><select aria-label="主题地图" id="theme"></select><p id="compare"></p>
+<label id="typeLabel">练习方式</label><div class="row" id="modes"><button>跟打</button><button>拼写</button><button>听写</button><button>词组</button></div>
+<label id="rideLabel">骑行模式</label><div class="row" id="levels"><button>自由骑行</button><button>极限逃亡</button></div>
 <div class="row audio"></div><p id="help"></p><button class="primary" id="start">开始骑行　→</button></section>
 <section hidden id="ride"><div id="hud"><div class="row"><b id="count"></b><b id="speed"></b><b id="combo"></b><button id="pause">暂停</button></div><progress id="bar"></progress></div><div id="notice"></div>
 <div id="dock"><div id="word"></div><div id="meaning"></div><div class="row"><button id="sound">发音</button><input aria-label="英文输入" id="answer" placeholder="输入英文" lang="en" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button id="hint">提示</button></div></div></section>
@@ -67,21 +70,54 @@ let data={rides:0,done:0,best:0,wrong:{}},persist=true
 try{data=JSON.parse(localStorage.wordride1||'null')||data}catch{persist=false}
 function save(){try{localStorage.wordride1=JSON.stringify(data)}catch{persist=false}}
 routes.forEach((r,i)=>$('theme').add(new Option(r.name+'　·　'+r.map,i)))
+const clues={"beach":["sandy shore","We built sandcastles on the _."],"towel":["cloth for drying","After swimming, dry off with a _."],"sunscreen":["sun protection for skin","Apply _ before going out in the sun."],"luggage":["bags for a trip","Our _ arrived on the airport carousel."],"ticket":["pass for a journey","Show your train _ to the conductor."],"station":["place where trains stop","Our train pulled into the _."],"kitchen":["room for cooking","We cook dinner in the _."],"breakfast":["first meal of the day","I had eggs for _."],"grocery":["relating to food shopping","We bought milk at the _ store."],"flavor":["taste of food","Lemon adds a fresh _."],"spicy":["hot with seasoning","Too much chili made the soup _!"],"recipe":["cooking instructions","Follow this _ to bake a cake."],"receipt":["proof of purchase","Keep the _ for a refund."],"change":["money given back","I paid $10 for a $9 meal and got $1 in _."],"address":["where someone lives","Write your street _ on the envelope."],"corner":["where two streets meet","Turn at the street _."],"bridge":["crossing over a gap","We crossed the river on a _."],"traffic":["vehicles on the road","Rush-hour _ slowed us down."],"bicycle":["two-wheeled pedal vehicle","I rode my _ along the cycle path."],"weather":["outdoor conditions today","The _ forecast predicts rain."],"sunny":["bright with sunshine","The sky is clear and _."],"umbrella":["folding cover for rain","Open your _ when it rains."],"reservation":["advance booking","I made a dinner _ for two."],"neighbor":["person living nearby","My next-door _ has a dog."],"laundry":["clothes to wash","Put dirty clothes in the _ basket."],"take away":["remove or carry off","Please _ the empty plates."],"check in":["register on arrival","We need to _ at the hotel."],"turn left":["go toward the left","At the lights, _ instead of right."],"pay in cash":["use bills or coins","Can I _ instead of using a card?"],"catch a bus":["board a bus","We need to _ at the next stop."],"campus":["university grounds","Our dorm is on _."],"lecture":["educational talk","The professor gave a _ on poetry."],"library":["place to borrow books","I borrowed a novel from the _."],"dormitory":["student residence","I share a room in a student _."],"attend":["be present at","All students must _ class."],"degree":["university qualification","She earned a bachelor's _."],"knowledge":["what you know","Reading broadens your _."],"improve":["make better","Daily reading can _ your vocabulary."],"practice":["repeated training","Piano skills take years of _."],"achieve":["reach a goal","Work hard to _ your goals."],"borrow":["take for a short time","May I _ your pen until lunch?"],"return":["give back","Please _ the book you borrowed."],"culture":["shared customs and beliefs","Food is part of local _."],"challenge":["difficult task","Climbing that peak was a real _."],"choice":["act of selecting","You have a _ between tea and coffee."],"effort":["energy spent trying","Learning takes time and _."],"prepare":["get ready","How do you _ for exams?"],"result":["outcome","A tie was the final _ of the game."],"habit":["regular behavior","Reading before bed is a daily _."],"healthy":["in good health","Exercise helps us stay _."],"volunteer":["unpaid helper","She works as a _ at the shelter."],"progress":["movement toward a goal","We track our learning _ each week."],"experience":["skill gained by doing","The job requires work _."],"opportunity":["chance to do something","The internship gave me an _ to travel."],"society":["people living as a community","Laws help organize _."],"take notes":["write down key points","I _ during lectures."],"make progress":["move closer to a goal","Small steps help us _."],"on time":["at the expected time","The train was exactly _, not late."],"depend on":["rely on","Children _ adults for care."],"in public":["where others can see or hear","She enjoys speaking _."],"abstract":["about ideas, not objects","Freedom is an _ concept."],"abundant":["available in large amounts","Food was _ after the harvest."],"accurate":["free from errors","The clock is _ to the second."],"acquire":["gain or obtain","Children _ language by listening."],"advocate":["support publicly","Many teachers _ smaller classes."],"alternative":["another option","Cycling is an _ to driving."],"anxiety":["feeling of worry","Deep breaths eased my exam _."],"assess":["evaluate","Teachers _ student performance."],"capacity":["maximum amount held","The hall has a seating _ of 500."],"circumstance":["condition affecting a situation","An unusual _ forced a change of plan."],"complex":["made of many connected parts","The puzzle is too _ to solve quickly."],"contribute":["give or add to a shared effort","Everyone can _ ideas to the project."],"crucial":["extremely important","Clean water is _ for survival."],"demonstrate":["show how something works","Please _ how to use the tool."],"diversity":["variety of different kinds","The forest supports a rich _ of plants."],"efficient":["using little time or energy","LED bulbs are energy _."],"enhance":["improve the quality of","Good lighting can _ a photo."],"expand":["grow larger","Metals _ when heated."],"flexible":["easy to adapt","My hours are _, so I can start late."],"impact":["strong effect","The storm had a major _ on travel."],"innovation":["new idea or invention","The electric motor was a major _."],"maintain":["keep in good condition","Mechanics _ the engines."],"perspective":["point of view","Try seeing it from her _."],"potential":["ability to develop","The young musician shows great _."],"transform":["change completely","New rail links can _ a city."],"cope with":["manage a difficulty","Sleep helps us _ stress."],"keep pace with":["move as fast as","Can supply _ demand?"],"account for":["make up a share of","Online orders _ half our sales."],"result in":["lead to","Careless driving can _ accidents."],"in contrast":["showing a difference","The north is dry. The south, _, is wet."],"ambiguous":["open to several meanings","The wording is _ and has two readings."],"analogy":["comparison used to explain","He drew an _ between a brain and a computer."],"arbitrary":["based on no clear rule","The decision seemed _ and unfair."],"assumption":["belief taken for granted","We began with the _ that costs would fall."],"bias":["unfair preference","Blind reviews help reduce personal _."],"coherent":["logically connected","The sentences form a _ argument."],"contemplate":["consider deeply","Take time to _ your options."],"contradict":["say the opposite of","The two accounts _ each other."],"controversy":["public disagreement","The decision sparked heated _."],"convention":["accepted way of doing things","By _, maps show north at the top."],"deduce":["reach by reasoning","What can you _ from these clues?"],"dilemma":["difficult choice","Staying or leaving was a real _."],"discipline":["field of study","History is an academic _."],"empirical":["based on observation","The claim lacks _ evidence from experiments."],"evidence":["facts supporting a claim","The detective found new _ at the scene."],"explicit":["stated clearly","The rules give _ instructions."],"hypothesis":["testable explanation","We designed an experiment to test our _."],"implicit":["suggested without being stated","They took her silence as _ approval."],"incentive":["reason to take action","The bonus gave us an _ to finish early."],"inevitable":["certain to happen","With no fuel left, a stop was _."],"interpret":["explain the meaning of","How do you _ these results?"],"mechanism":["system that makes something work","A spring drives the clock's _."],"paradox":["apparent contradiction","It is a _ that less can be more."],"rational":["based on reason","We need a _ decision based on facts."],"valid":["legally acceptable","Is your passport still _?"],"in essence":["fundamentally","_, the plan is to spend less."],"by contrast":["showing a difference","Tea is mild. Coffee, _, tastes strong."],"give rise to":["cause","Poor planning can _ delays."],"in light of":["considering","We revised our plan _ new evidence."],"be subject to":["be affected by","Prices may _ change."],"environment":["natural surroundings","Reducing waste helps protect the _."],"habitat":["natural home of a species","Wetlands are a natural _ for frogs."],"conservation":["protection of nature","The park supports wildlife _."],"pollution":["harmful contamination","Car exhaust causes air _."],"climate":["long-term weather patterns","The desert has a dry _."],"biodiversity":["variety of living things","Many species make this forest rich in _."],"resource":["useful supply","Water is a precious natural _."],"renewable":["naturally replenished","Wind is a source of _ energy."],"sustainable":["able to continue long term","We need _ farming that protects the soil."],"emission":["release of gas or energy","The filter reduces the _ of smoke."],"drought":["long period without rain","Months without rain caused a severe _."],"ecosystem":["living things and their surroundings","A pond is a small _."],"species":["group of similar organisms","This bird belongs to a rare _."],"waste":["discarded material","Composting reduces food _."],"recycle":["process for reuse","Please _ empty cans."],"energy":["power to do work","Solar panels capture _ from sunlight."],"urban":["related to cities","City parks provide _ green space."],"rural":["related to the countryside","Farms are common in _ areas."],"transport":["movement of goods or people","Rail is a form of _."],"education":["teaching and learning","Every child deserves access to _."],"literacy":["ability to read and write","Reading programs improve adult _."],"curriculum":["subjects taught in a course","Coding is now part of the school _."],"compulsory":["required by rules","Attendance is _, so everyone must come."],"tuition":["cost of instruction","She works to cover college _."],"scholarship":["award to fund study","He won a _ to study music."],"fossil fuels":["coal, oil and gas","Coal and oil are _."],"global warming":["rise in Earth's temperature","Melting ice is a sign of _."],"public transport":["shared buses and trains","Our city's _ includes buses and trains."],"higher education":["study beyond secondary school","Universities provide _."],"air quality":["how clean the air is","Smoke reduces _."],"academic":["related to formal study","The journal publishes _ papers."],"analysis":["detailed examination","Our data _ revealed a trend."],"approach":["way of tackling a task","We tried a new _ to teaching."],"benefit":["positive effect","Better sleep is a _ of exercise."],"category":["group of similar items","Put each item in the correct _."],"concept":["general idea","The _ of time is hard to explain."],"context":["surrounding information","Read the whole sentence for _."],"data":["collected facts","The survey produced useful _."],"definition":["meaning of a word","Look up the _ in a dictionary."],"distribution":["how things are spread","The map shows population _."],"economy":["system of trade and production","Tourism supports the local _."],"estimate":["approximate calculation","Can you give a rough _ of the cost?"],"factor":["element affecting a result","Price is a major _ in our decision."],"formula":["mathematical rule","Use the _ for the area of a circle."],"function":["purpose of something","The heart's main _ is to pump blood."],"identify":["recognize and name","Can you _ the bird by its song?"],"income":["money earned","Her salary is her main source of _."],"individual":["one person","Each _ has a unique fingerprint."],"institute":["organization for study","She works at a research _."],"method":["systematic way of doing something","Describe your _ of collecting data."],"policy":["official rule or plan","Read the company's privacy _."],"process":["series of steps","Growth is a slow _."],"research":["systematic investigation","Scientists conduct _ into sleep."],"structure":["arrangement of parts","We studied the _ of a cell."],"theory":["explanation of how things work","The evidence supports his _."],"case study":["detailed study of one example","We wrote a _ about one hospital."],"sample size":["number of observations","With 80 participants, our _ was 80."],"final exam":["test at the end of a course","The _ covers the whole semester."],"statistical model":["mathematical description of data","The team built a _ to predict sales."],"key findings":["most important results","The summary lists the study's _."],"admission":["permission to enter","She gained _ to medical school."],"application":["formal request","Submit your university _ online."],"passport":["international travel document","Border officials stamped my _."],"visa":["permission to enter a country","I applied for a student _."],"insurance":["financial protection","My health _ covers this visit."],"accommodation":["place to stay","We found student _ near campus."],"apartment":["home in a larger building","We rented a two-bedroom _."],"deposit":["money held as security","I paid a security _ before moving in."],"lease":["rental agreement","We signed a one-year _."],"landlord":["owner who rents out property","Our _ collects rent each month."],"roommate":["person sharing your room","My _ sleeps in the other bed."],"orientation":["introduction for newcomers","New students attend _ week."],"semester":["half of an academic year","Classes start in the fall _."],"deadline":["last time to submit","The submission _ is Friday at noon."],"assignment":["task given by a teacher","Our homework _ is due tomorrow."],"seminar":["small discussion class","We discussed the article in a graduate _."],"tutor":["teacher giving extra help","My math _ helps me after class."],"essay":["short piece of writing","Write a 500-word _ on art."],"transcript":["official record of grades","Request a copy of your academic _."],"credit":["unit of course work","This short course is worth one _."],"enrollment":["registration for study","Course _ opens in August."],"cafeteria":["self-service dining hall","We ate lunch in the campus _."],"pharmacy":["place to collect medicine","Take this prescription to the _."],"clinic":["place for medical visits","I saw a nurse at the campus _."],"appointment":["arranged meeting","I booked a dental _."],"student card":["proof of student status","Show your _ for a student discount."],"office hours":["time to meet a professor","Visit your professor during _."],"study abroad":["learn in another country","I plan to _ in Italy."],"opening hours":["times a place is open","The library posts its _ by the door."],"pay rent":["give money for housing","We _ to our landlord each month."],"agenda":["list of meeting topics","The first item on our _ is hiring."],"budget":["spending plan","We set a monthly _ for advertising."],"client":["customer receiving a service","The lawyer met a new _."],"contract":["binding agreement","Both companies signed the _."],"colleague":["person you work with","My _ works at the next desk."],"conference":["large professional meeting","She spoke at a technology _."],"delivery":["arrival of ordered goods","We expect _ of the package today."],"department":["division of a company","She works in the finance _."],"document":["written or digital record","Save this _ as a PDF."],"draft":["early version","Please review my first _."],"feedback":["comments to help improve","My manager gave me useful _."],"invoice":["bill requesting payment","Send the customer an _ for the work."],"interview":["formal job discussion","I have a job _ tomorrow."],"manager":["person leading a team","Our _ approves time off."],"negotiation":["discussion to reach agreement","The terms are open to _."],"presentation":["talk given to an audience","He gave a slide _ on sales."],"priority":["most important task","Safety is our top _."],"project":["planned piece of work","We launched a new design _."],"proposal":["suggested plan","She submitted a _ for a new service."],"report":["written account","Read the annual _ for details."],"revenue":["money from sales","Total _ rose before expenses were deducted."],"schedule":["timetable","Check the meeting _ for times."],"strategy":["long-term plan","We need a marketing _ to reach new buyers."],"target":["goal to reach","We hit our sales _ early."],"update":["latest information","Please send a status _."],"follow up":["contact again later","I will _ with a call tomorrow."],"meet a deadline":["finish work on time","We worked late to _."],"sales team":["group that sells products","Our _ brings in new customers."],"annual leave":["yearly vacation time","I took five days of _."],"action plan":["list of steps to take","We agreed on an _ with tasks and dates."]}
+const titles=['Everyday English','CET-4','CET-6','Graduate English','IELTS','PTE','Study Abroad','Business English']
+const maps=['Coast Ride','Green Campus','City Sunset','Snow Peaks','Forest Trail','Star City','Autumn Campus','Downtown']
+let lang=new URLSearchParams(location.search).get('lang')
+if(!['zh','en'].includes(lang))try{lang=localStorage.wordrideLang}catch{}
+let en=lang==='en'||(!lang&&!navigator.language.startsWith('zh'))
+const tr=(zh,english)=>en?english:zh
+function language(){
+ document.documentElement.lang=en?'en':'zh-CN'
+ document.title=tr('WordRide · 词途','WordRide | English Cycling Game')
+ document.querySelector('strong').innerHTML='Word<i>Ride</i>'+tr(' · 词途','')
+ for(let [id,zh,eng] of [['records','骑行记录','History'],['pause','暂停','Pause'],['hint','提示','Hint'],['sound','发音','Listen'],['again','再骑一局','Ride again'],['back','返回首页','Home'],['switchLang','EN','中文'],['typeLabel','练习方式','Practice'],['rideLabel','骑行模式','Ride mode']])$(id).textContent=tr(zh,eng)
+ $('switchLang').setAttribute('aria-label',tr('Switch to English','切换到中文'))
+ $('theme').setAttribute('aria-label',tr('主题地图','Route'))
+ input.placeholder=tr('输入英文','Type here');input.setAttribute('aria-label',input.placeholder)
+ document.querySelector('dialog small').textContent=tr('WORDRIDE / 词途','WORDRIDE')
+ $('compare').textContent=tr('中文版看中文释义，英文版看英文释义、读例句填空。两版共用错词本。','Chinese uses translations. English uses definitions and fill-in-the-blank sentences. Both share your review list.')
+ for(let [id,zh,eng] of [['modes',['跟打','拼写','听写','词组'],['Copy','Spell','Dictation','Phrases']],['levels',['自由骑行','极限逃亡'],['Free ride','Escape']]]){
+ Array.from($(id).children).forEach((b,i)=>b.textContent=tr(zh[i],eng[i]))
+ }
+ routes.forEach((r,i)=>$('theme').options[i].text=tr(r.name+' · '+r.map,titles[i]+' · '+maps[i]))
+ options();settings()
+}
+$('switchLang').onclick=()=>{
+ en=!en;let v=en?'en':'zh'
+ try{localStorage.wordrideLang=v;let url=new URL(location.href);url.searchParams.set('lang',v);history.replaceState(null,'',url)}catch{}
+ language()
+}
+function clue(w,z){
+ if(!en)return z
+ let item=clues[w]
+ if(!item)return 'Spell the word'
+ return (review||mode===1)&&!reveal?item[1].replace('_','_____'):item[0]
+}
 function settings(){
  const r=routes[theme]
- $('route').textContent='ROUTE  0'+(theme+1)+'   /   '+r.name
- $('map').textContent=r.map
+ $('route').textContent='ROUTE  0'+(theme+1)+'   /   '+tr(r.name,titles[theme])
+ $('map').textContent=tr(r.map,maps[theme])
  $('app').style.setProperty('--sky',r.sky);$('app').style.setProperty('--light',r.light)
  for(const [id,val] of [['modes',mode],['levels',hard]])Array.from($(id).children).forEach((el,i)=>{
  el.classList.toggle('on',i===val);el.setAttribute('aria-pressed',i===val)
  el.onclick=()=>{if(id==='levels')hard=i;else mode=i;settings()}
  })
- $('help').textContent=['照着英文输入','看中文拼出英文','听发音拼写','跟打词组，保留空格'][mode]+(hard?'，加速甩开灰雾。':'，打对加速，不限时。')
- $('start').textContent='开始骑行　·　'+(mode===3?5:10)+' 题　→'
+ $('help').textContent=en?['Copy the word','Fill the gap','Listen and spell','Type the phrase with spaces'][mode]+(hard?' to outrun the fog.':'. No time limit.'):['照着英文输入','看中文拼出英文','听发音拼写','跟打词组，保留空格'][mode]+(hard?'，加速甩开灰雾。':'，打对加速，不限时。')
+ $('start').textContent=en?'Start ride · '+(mode===3?5:10)+' prompts →':'开始骑行　·　'+(mode===3?5:10)+' 题　→'
  window.drawMap?.()
 }
 $('theme').onchange=e=>{theme=e.target.selectedIndex;settings()}
-settings()
 function fit(){let v=window.visualViewport;$('app').style.height=(v?.height||innerHeight)+'px';window.resizeScene?.()}
 window.visualViewport?.addEventListener('resize',fit);window.onresize=fit;fit()
 function start(retry=false){
@@ -141,14 +177,14 @@ function options(){
  for(let row of document.querySelectorAll('.audio')){
  row.replaceChildren()
  for(const [k,name] of [['music','音乐'],['auto','自动发音'],['fx','音效']]){
- let btn=document.createElement('button');btn.textContent=name+(prefs[k]?' ✓':' 关')
+ let btn=document.createElement('button');btn.textContent=tr(name,{music:'Music',auto:'Auto voice',fx:'Effects'}[k])+(prefs[k]?' ✓':tr(' 关',' off'))
  btn.classList.toggle('on',prefs[k]);btn.setAttribute('aria-pressed',prefs[k])
  btn.onclick=()=>{prefs[k]=!prefs[k];try{localStorage.wordrideSound=JSON.stringify(prefs)}catch{}options();mix()}
  row.append(btn)
  }
  }
 }
-options()
+language()
 function silent(){
  voice++;clearTimeout(watch);duck=false;mix();window.speechSynthesis?.cancel()
 }
@@ -160,7 +196,7 @@ function speak(){
  voice++;clearTimeout(watch);duck=false;mix()
  if(failed&&active&&!paused){
  if(mode===2&&!review)hint()
- notify('暂无英文语音，可点发音重试')
+ notify(tr('暂无英文语音，可点发音重试','Voice unavailable. Tap Listen to retry.'))
  }
  }
  try{
@@ -181,8 +217,8 @@ function render(){
  const [w,z]=queue[idx],v=input.value.toLowerCase(),n=w.startsWith(v)?v.length:0
  const rest=w.slice(n),mask=review||mode===1||mode===2
  $('word').innerHTML='<b>'+w.slice(0,n)+'</b>'+(!mask||reveal?rest:rest.replace(/[a-z]/g,(c,i)=>!i&&!n&&(review||mode!==2)?c:'_'))
- $('meaning').textContent=(mode===2&&!review&&!reveal?'听音拼写 · 可重复播放':z)+(dirty?' · 已加入复习':'')
- $('count').textContent=(review?'复习 ': '')+(idx+1)+' / '+queue.length
+ $('meaning').textContent=(mode===2&&!review&&!reveal?tr('听音拼写 · 可重复播放','Listen and spell · Replay anytime'):clue(w,z))+(dirty?tr(' · 已加入复习',' · Saved for review'):'')
+ $('count').textContent=(review?tr('复习 ','Review '): '')+(idx+1)+' / '+queue.length
 }
 function mark(){dirty=true;let [w,z]=queue[idx];missed[w]=data.wrong[w]=z;save()}
 function hint(){mark();reveal=true;render();input.focus()}
@@ -196,12 +232,12 @@ input.oninput=e=>{
  let bad=!w.startsWith(v)
  if(!e.inputType?.startsWith('delete')&&v)effect(bad?'error':v===w?'win':'key')
  input.classList.toggle('bad',bad)
- if(bad){if(!dirty){if(shield){shield=false;notify('护盾已抵消减速')}else{speed*=.6;gap-=chase()?5:0}}mark();render();return}
+ if(bad){if(!dirty){if(shield){shield=false;notify(tr('护盾已抵消减速','Shield saved your speed'))}else{speed*=.6;gap-=chase()?5:0}}mark();render();return}
  if(v.length>peak){speed=Math.min(13,speed+(v.length-peak)*1.5);peak=v.length}
  render();if(v!==w)return
  if(!dirty){correct++;combo++;best=Math.max(best,combo);if(review)delete data.wrong[w]}else combo=0
  if(combo===5)shield=true
- notify(combo===5?'获得护盾':combo===10?'超级冲刺！':combo>=3?combo+' 连击！':'✓  '+w)
+ notify(combo===5?tr('获得护盾','Shield earned'):combo===10?tr('超级冲刺！','Super boost!'):combo>=3?combo+tr(' 连击！',' streak!'):'✓  '+w)
  speed=combo===10?20:Math.max(speed,10);gap=Math.min(100,gap+(dirty?8:22))
  idx++;data.done++;save();if(idx===queue.length)finish(true);else question()
 }
@@ -209,8 +245,8 @@ function stop(){active=false;input.blur();silent();$('ride').hidden=true;$('veil
 function home(){modal.close();stop();$('home').hidden=document.querySelector('header').hidden=false;fit()}
 $('back').onclick=home;$('again').onclick=()=>start()
 function panel(title,summary,items,action,fn){
- $('audioPause').hidden=!paused||!active;$('title').textContent=title;$('summary').textContent=summary+(persist?'':' · 无法保存本地记录')
- $('list').innerHTML=Object.entries(items).map(([w,z])=>'<div><span>'+z+'</span>'+w+'</div>').join('')
+ $('audioPause').hidden=!paused||!active;$('title').textContent=title;$('summary').textContent=summary+(persist?'':tr(' · 无法保存本地记录',' · Storage unavailable'))
+ $('list').innerHTML=Object.entries(items).map(([w,z])=>'<div><span>'+tr(z,clues[w]?.[0]||'')+'</span>'+w+'</div>').join('')
  $('next').textContent=action;$('next').onclick=fn;$('again').hidden=active||!Object.keys(items).length
  modal.showModal()
 }
@@ -218,10 +254,11 @@ function finish(win){
  if(!win)mark()
  stop();data.rides++;data.best=Math.max(best,data.best);save()
  let retry=Object.keys(missed).length>0
- panel(!win?'灰雾追上了你':correct===idx?'完美骑行！':'顺利抵达',Math.round(dist)+' 米 · '+Math.floor(elapsed)+' 秒 · 最长连击 '+best+' · 完成 '+idx+'/'+queue.length+' · 一次答对 '+correct,missed,retry?'复习本局错词':'再骑一局',()=>start(retry?"round":false))
+ if(en)panel(!win?'Caught by the fog':correct===idx?'Perfect ride!':'Finish line!',Math.round(dist)+' m · '+Math.floor(elapsed)+' s · Best streak '+best+' · Completed '+idx+'/'+queue.length+' · First try '+correct,missed,retry?'Review missed words':'Ride again',()=>start(retry?'round':false))
+ else panel(!win?'灰雾追上了你':correct===idx?'完美骑行！':'顺利抵达',Math.round(dist)+' 米 · '+Math.floor(elapsed)+' 秒 · 最长连击 '+best+' · 完成 '+idx+'/'+queue.length+' · 一次答对 '+correct,missed,retry?'复习本局错词':'再骑一局',()=>start(retry?"round":false))
 }
-$('records').onclick=()=>{let n=Object.keys(data.wrong).length;panel('骑行记录',data.rides+' 局 · 完成 '+data.done+' 题 · 最长连击 '+data.best+' · 待复习 '+n,data.wrong,n?'拼写复习 · 最多 10 题':'开始骑行',()=>start(!!n));$('again').hidden=true}
-$('pause').onclick=()=>{paused=true;silent();input.blur();panel('骑行暂停','时间和灰雾已暂停',{},'继续骑行',()=>{modal.close();paused=false;unlock();input.focus();readWord()})}
+$('records').onclick=()=>{let n=Object.keys(data.wrong).length;if(en)panel('Ride history',data.rides+' rides · '+data.done+' prompts · Best streak '+data.best+' · To review '+n,data.wrong,n?'Review up to 10 words':'Start ride',()=>start(!!n));else panel('骑行记录',data.rides+' 局 · 完成 '+data.done+' 题 · 最长连击 '+data.best+' · 待复习 '+n,data.wrong,n?'拼写复习 · 最多 10 题':'开始骑行',()=>start(!!n));$('again').hidden=true}
+$('pause').onclick=()=>{paused=true;silent();input.blur();panel(tr('骑行暂停','Ride paused'),tr('时间和灰雾已暂停','Timer and fog paused'),{},tr('继续骑行','Resume'),()=>{modal.close();paused=false;unlock();input.focus();readWord()})}
 modal.oncancel=e=>{e.preventDefault();if(active)$('next').click();else home()}
 document.onvisibilitychange=()=>{if(document.hidden&&active&&!paused)$('pause').click()}
 let last=performance.now()
@@ -232,7 +269,7 @@ function tick(now){
  if(chase()){gap-=dt*3.3;$('veil').style.opacity=(100-gap)/120;if(gap<=0)finish(false)}
  $('bar').max=chase()?100:queue.length;$('bar').value=chase()?gap:idx
  $('speed').textContent=Math.round(speed*3.6)+' km/h'
- $('combo').textContent=(shield?'◇ ':'')+(chase()?'领先 '+Math.max(0,Math.ceil(gap))+'m':combo+' 连击')
+ $('combo').textContent=(shield?'◇ ':'')+(chase()?tr('领先 ','Lead ')+Math.max(0,Math.ceil(gap))+'m':combo+tr(' 连击',' streak'))
  if((flash-=dt)<0)$('notice').textContent=''
  }
  requestAnimationFrame(tick)
