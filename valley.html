@@ -23,7 +23,7 @@ THE SOFTWARE.
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#bcded6;color:#fffef1;font:600 15px system-ui}main{position:relative;height:100dvh;overflow:hidden;background:linear-gradient(#6fbada,#ffefcb 48%)}canvas{position:absolute}aside{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#102b364d,transparent 22%,transparent 55%,#071f28b8)}header{display:flex;justify-content:space-between;align-items:center;position:absolute;inset:4% 5% auto}strong{font:italic 900 26px Arial;letter-spacing:-1px}small{display:block;letter-spacing:2px;font-size:11px;margin-top:4px}button{border:none;font:inherit;color:#fff;background:#102e30c9;border-radius:40px;padding:12px 18px;cursor:pointer}button:hover{filter:brightness(1.15)}footer{position:absolute;bottom:1%;width:100%;text-align:center;font-size:10px;font-weight:400}section{position:absolute;bottom:7%;left:6%;right:6%;text-shadow:0 2px 12px #132d2f80}h1{font:italic 800 clamp(42px,7vw,98px)/1 Arial;letter-spacing:-.055em;margin:9px 0 18px}#go{color:#193630;background:#ffdc68;padding:15px 28px;margin-right:9px}article{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);width:min(94%,440px);background:#fffdf1f7;color:#173a38;border-radius:22px;padding:15px 20px;box-shadow:0 7px 24px #112d2933}input{font:600 18px system-ui;width:100%;margin-top:8px;border:0;border-bottom:2px solid #82ad99;padding:7px;background:none;outline:none}b{font-size:24px}em{float:right;font-style:normal;margin-top:6px}i{color:#109770;font-style:normal}#stat{background:#173835bc;padding:7px 14px;border-radius:20px}#stat:empty{display:none}@media(max-height:500px){article{padding:6px 16px}input{margin:0}header{top:2%}small{display:none}strong{font-size:20px}}
 #gear{margin-left:7px;background:#fffbeb;color:#174744}#store{bottom:4%;text-shadow:none;width:min(94%,470px);left:50%;transform:translateX(-50%);text-align:center;color:#163833;background:#fffdf3f7;padding:14px;border-radius:22px}#store div{display:flex;gap:5px;margin:9px 0}#store button{flex:1;font-size:14px;padding:11px 0;border-radius:12px;color:#22463f;background:#e7efe6}#store button[aria-pressed=true]{color:white;background:#147365}#store #use{width:100%;background:#ffd45b;padding:13px}#store span{font-size:12px;color:#47746b}#world{touch-action:none}body.show main{background:radial-gradient(ellipse at 50% 43%,#faf6cc,#88c3af 70%,#4f887b)}body.show aside{display:none}body.show strong,body.show small{color:#173e38}body.show canvas{cursor:grab}#store label{font-size:13px}#store label span{margin-left:10px}
 @media(max-width:455px){#home button{font-size:13px;padding:12px}#gear{margin-left:5px}#go{margin-right:5px}}@media(max-height:550px){#store{bottom:8%;max-height:82%;overflow:auto;left:auto;right:2%;transform:none;width:45%}#store button{font-size:12px}#store span{display:none}} 
-</style><main><canvas id="world"></canvas><aside></aside><header><div><strong>WordRide</strong><small>Carey Studio</small></div><button id="stat" aria-label="退出预览"></button><button id="view">切换视角</button></header><section id="home"><small id="tag">01　/　山谷骑行　 ·　视觉预览</small><h1>Alpine Valley</h1><button id="go">开始骑行　→</button><button id="tour">自动漫游</button><button id="gear">我的车库</button></section><section hidden id="store"><label id="caption"></label><span>　左右拖动旋转</span><div id="names"></div><div id="cycles"></div><button id="use">选好啦，去试骑　→</button></section><footer id="foot">这是个人创作作品，仅用于语言学习，无任何商业用途</footer><article hidden id="panel"><em id="gloss"></em><b id="word"></b><input id="entry" autocomplete="off" spellcheck=false autocapitalize=none autocorrect=off placeholder="输入英文加速" lang=en></article></main><script>
+#names button{white-space:nowrap;padding-inline:2px}#names button:last-child{flex-grow:1.65;min-width:94px}</style><main><canvas id="world"></canvas><aside></aside><header><div><strong>WordRide</strong><small>Carey Studio</small></div><button id="stat" aria-label="退出预览"></button><button id="view">切换视角</button></header><section id="home"><small id="tag">01　/　山谷骑行　 ·　视觉预览</small><h1>Alpine Valley</h1><button id="go">开始骑行　→</button><button id="tour">自动漫游</button><button id="gear">我的车库</button></section><section hidden id="store"><label id="caption"></label><span>　左右拖动旋转</span><div id="names"></div><div id="cycles"></div><button id="use">选好啦，去试骑　→</button></section><footer id="foot">这是个人创作作品，仅用于语言学习，无任何商业用途</footer><article hidden id="panel"><em id="gloss"></em><b id="word"></b><input id="entry" autocomplete="off" spellcheck=false autocapitalize=none autocorrect=off placeholder="输入英文加速" lang=en></article></main><script>
 console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
@@ -52,7 +52,7 @@ function rod(a,b,c,r=.05){
  const v=new T.Vector3(...a),w=new T.Vector3(...b),mid=v.clone().lerp(w,.5)
  let m=box(bike,c,...mid.toArray(),r,r,v.distanceTo(w));m.lookAt(w);return m
 }
-let who=0,ride=0,garage=false,turn=2.28,radius=.38
+let who=0,ride=0,garage=false,turn=2.56,radius=.38
 try{let a=JSON.parse(localStorage.valleyGear);if([0,1,2,3].includes(a[0])&&[0,1,2,3,4].includes(a[1]))[who,ride]=a}catch{}
 const ring=new T.TorusGeometry(1,.028,5,32),round=new T.IcosahedronGeometry(1,1)
 const tires=[.052,.021,.035,.033,.046].map((a,i)=>new T.TorusGeometry((i===4?.278:.38)-a,a,8,36))
@@ -66,7 +66,7 @@ function build(){
  legs=[];wheels=[]
  let mt=ride===0,road=ride===1,retro=ride===2,city=ride===3,bmx=ride===4
  let paint=[0xe55823,0x008dba,0x579d84,0x3c4771,0xffaf14][ride],metal=0xbfc9c5,leather=retro?0x873f22:ink
- let shirt=[0x167967,0xffbb32,0x4469aa,0x075748][who],skin=[0xe39968,0xffc399,0xfffdf5,0x75d6a9][who]
+ let shirt=[0x167967,0xffbb32,0x4469aa,0x252747][who],skin=[0xe39968,0xffc399,0xfffdf5,0xe59663][who]
  const oval=(...a)=>mesh(bike,round,...a),R=(a,b,c=ink,w=.037)=>rod(a,b,c,w)
  radius=bmx?.278:.38
  let length=bmx?.48:.59,bar=road?.99:retro||bmx?1.14:1.06,wide=road?.235:.34
@@ -88,14 +88,13 @@ function build(){
  if(city){R([q*.06,radius,length],[q*.08,.82,.68]);box(bike,0xaa6336,q*.14,.69,.54,.16,.31,.32);box(bike,0xe7b56d,q*.14,.806,.54,.18,.075,.34)}
  let warrior=who===3;let hand=[q*wide,bar,-.54],elbow=[q*(warrior?.415:.345),1.12,-.185]
  if(warrior){
- R([q*.325,1.39,-.2],elbow,skin,.19);R(elbow,hand,shirt,.155)
- oval(skin,q*.37,1.245,-.19,.124,.174,.128)
- oval(gold,q*.36,1.383,-.2,.226,.136,.209)
- oval(shirt,q*.35,1.43,-.2,.217,.145,.202)
- oval(gold,q*.48,1.484,-.19,.048,.093,.108).rotation.z=-q*.65
- oval(gold,q*(wide*.72+.415*.28),bar*.72+.314,-.44,.104,.108,.052)
+ oval(skin,q*.335,1.398,-.21,.164,.158,.168)
+ oval(skin,q*.388,1.259,-.198,.144,.183,.142).rotation.z=q*.34
+ R(elbow,hand,skin,.143)
+ oval(skin,q*.411,1.107,-.245,.112,.111,.128)
+ R([q*(wide*.48+.415*.52),bar*.48+.582,-.355],hand,gold,.168)
  }else{R([q*.18,1.38,-.22],elbow,shirt,.158);R(elbow,hand,skin,.111);}oval(leather,...hand,.083,.08,.09)
- legs.push([q,box(bike,ink,0,0,0,warrior?.209:.16,warrior?.23:.185,.48),box(bike,0x334659,0,0,0,.122,.135,.42),box(bike,cream,0,0,0,.15,.105,.26),box(bike,ink,0,0,0,.034,.04,.17),box(bike,ink,0,0,0,.16,.032,.09)])
+ if(warrior){let thigh=oval(skin,0,0,0,.135,.138,.3);mesh(thigh,round,shirt,0,0,-.45,1.055,1.08,.78);mesh(thigh,round,gold,0,0,-.06,1.04,1.05,.14);legs.push([q,thigh,box(bike,shirt,0,0,0,.16,.16,.42),box(bike,shirt,0,0,0,.175,.115,.26),box(bike,ink,0,0,0,.034,.04,.17),box(bike,ink,0,0,0,.16,.032,.09)])}else legs.push([q,box(bike,ink,0,0,0,.16,.185,.48),box(bike,0x334659,0,0,0,.122,.135,.42),box(bike,cream,0,0,0,.15,.105,.26),box(bike,ink,0,0,0,.034,.04,.17),box(bike,ink,0,0,0,.16,.032,.09)])
  }
  R(crank,head,paint,mt?.093:.058);R(crank,seat,paint,.052);R(rear,crank,ink,.022)
  R([0,retro?.53:bmx?.66:.8,.095],head,paint,.05);R(head,[0,bar,-.54],ink,.044)
@@ -107,7 +106,7 @@ function build(){
  oval(ink,0,.99,.09,.25,.17,.205)
  oval(shirt,0,1.26,-.073,who===3?.385:.319,.384,.234).rotation.x=-.52
  oval(cream,0,1.47,-.21,.28,.094,.22)
- let cat=who===2,sprout=who===3,human=who<2,hair=who?0xb02326:0xd23a13
+ let cat=who===2,queen=who===3,human=who<2,hair=who?0xb02326:0xd23a13
  oval(skin,0,1.76,-.32,human?.286:.36,human?.316:.33,.301)
  for(let q of [-1,1]){
  oval(ink,q*.116,1.757,-.593,.034,.056,.024);oval(0xffffff,q*.116,1.779,-.614,.011,.014,.009)
@@ -122,9 +121,13 @@ function build(){
  oval(0xffffff,q*.055,1.662,-.595,.08,.064,.044)
  for(let k=0;k<2;k++)R([q*.156,1.646+k*.044,-.59],[q*.387,1.6+k*.105,-.52],ink,.009)
  }else{
- oval(0x298777,q*.335,1.88,-.29,.092,.215,.087).rotation.z=-q*.92
- box(bike,0x114936,q*.115,1.833,-.604,.129,.03,.029).rotation.z=q*.28
- oval(0x95c83a,q*.117,2.365,-.302,.081,.177,.064).rotation.z=-q*1.06
+ const silver=0xf8eee8
+ oval(silver,q*.276,1.835,-.253,.121,.236,.205)
+ oval(silver,q*.151,1.998,-.433,.213,.105,.166).rotation.z=-q*.45
+ box(bike,0x392432,q*.117,1.834,-.601,.13,.026,.024).rotation.z=q*.26
+ mesh(bike,cone,0xffffff,q*.059,1.64,-.62,.023,.056,.019).rotation.x=Math.PI
+ for(let j=0;j<6;j++)oval(j===4?gold:j%2?silver:0xdacfd3,q*(.245+.018*Math.sin(j*3)),1.686-.073*j,-.462,.069,j===4?.043:.094,.071).rotation.z=q*(j%2?.39:-.39)
+ R([0,1.36,-.33],[q*.18,1.446,-.375],gold,.026)
  }
  }
  if(human){
@@ -143,21 +146,24 @@ function build(){
  tail=new T.Group();bike.add(tail);tail.position.set(.04,1.02,.2)
  mesh(tail,tailGeo,fur,0,0,0);ball(tail,fur,.065,.705,.94,.064,.064,.064)
  }else{
- R([0,2,-.31],[0,2.38,-.31],0x477e40,.04)
- mesh(bike,band,gold,0,2.025,-.31)
+ oval(0xf3e7e2,0,1.854,-.19,.356,.318,.289)
+ oval(0x411825,0,1.651,-.58,.112,.064,.031)
+ box(bike,0xfffafa,0,1.667,-.61,.164,.023,.014)
+ oval(0xf26b68,0,1.613,-.604,.052,.017,.01)
+ mesh(bike,band,gold,0,2.079,-.31,1.22,1.08,1.22)
  for(let j=0;j<8;j++){
- let a=j*Math.PI/4,x=.227*Math.sin(a),z=-.31+.227*Math.cos(a),h=j%2?.14:.21
- mesh(bike,cone,gold,x,2.045+h*.5,z,.098,h,.098)
- oval(0xffe697,x,2.045+h,z,.026,.026,.026)
+ let a=j*Math.PI/4,x=.266*Math.sin(a),z=-.31+.266*Math.cos(a),h=j%2?.14:.21
+ mesh(bike,cone,gold,x,2.09+h*.5,z,.098,h,.098)
+ oval(0xffe697,x,2.09+h,z,.026,.026,.026)
  }
- for(let q of [-1,1])oval(0xc43b75,0,2.061,-.31+q*.268,.049,.069,.026)
+ for(let q of [-1,1])oval(0xc43b75,0,2.105,-.31+q*.317,.049,.069,.026)
  oval(gold,0,1.478,-.432,.079,.079,.046)
  oval(0xb73f85,0,1.478,-.476,.045,.046,.023)
  cloak=new T.Group();bike.add(cloak);cloak.position.set(0,1.477,-.053)
  for(let j=-4;j<=4;j++){
  let x=j*.065,y=-.32+.006*j*j,z=.65-.009*j*j
  let from=[j*.049,0,0],to=[x,y,z],p=new T.Vector3(...from),v=new T.Vector3(...to)
- let fold=box(cloak,j%2?0x6e318c:0x8b42aa,...p.clone().lerp(v,.5).toArray(),.081,.06,p.distanceTo(v));fold.lookAt(v)
+ let fold=box(cloak,j%2?0x8d132a:0xb41c39,...p.clone().lerp(v,.5).toArray(),.081,.06,p.distanceTo(v));fold.lookAt(v)
  ball(cloak,gold,x,y,z,.055,.04,.045)
  }
  for(let s of [-1,1]){
@@ -166,8 +172,8 @@ function build(){
  }
  oval(0xe7b456,0,1.46,-.095,.334,.084,.211)
  }
- if(!cat)for(let q of [-1,1])R([0,1.62,-.6],[q*.048,1.634,-.593],0x883e37,.013)
- if(!sprout){box(bike,who===1?0x23545b:0x994428,0,1.275,.17,.408,.425,.205).rotation.x=-.48
+ if(human)for(let q of [-1,1])R([0,1.62,-.6],[q*.048,1.634,-.593],0x883e37,.013)
+ if(!queen){box(bike,who===1?0x23545b:0x994428,0,1.275,.17,.408,.425,.205).rotation.x=-.48
  box(bike,who===1?0x328675:0xef883b,0,1.25,.281,.34,.2,.085).rotation.x=-.48
  box(bike,cream,0,1.263,.334,.114,.039,.025)}
  bike.traverse(o=>{o.castShadow=true;o.receiveShadow=true})
@@ -321,25 +327,26 @@ key.position.set(3,6,-4);room.add(key,new T.HemisphereLight(0xfffbea,0xd0edea,1.
 key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.1,far:20});key.shadow.camera.updateProjectionMatrix();key.shadow.normalBias=.012
 mesh(room,new T.CylinderGeometry(1.32,1.36,.105,56),0xffffdf,0,-.054,0).receiveShadow=true
 mesh(room,new T.CylinderGeometry(1.345,1.31,.055,56),0x226654,0,-.133,0)
-const people=['Finn','Jane','墨墨','芽芽女王'],vehicles=['山地','公路','复古','城市','BMX']
+const people=['Finn','Jane','Momo','Queen Yaya'],vehicles=['山地','公路','复古','城市','BMX']
 function refresh(){
- $('caption').textContent=['红发少年 Finn','红发少女 Jane','黑白猫 · 墨墨 Momo','芽芽女王 Queen Yaya'][who]+'  /  '+vehicles[ride]
+ $('caption').textContent=people[who]+'  /  '+vehicles[ride]
  for(let id of ['names','cycles'])Array.from($(id).children).forEach((el,i)=>el.setAttribute('aria-pressed',i===(id==='names'?who:ride)))
 }
 for(let [id,arr] of [['names',people],['cycles',vehicles]])arr.forEach((n,i)=>{
  let el=document.createElement('button');el.textContent=n;$(id).append(el)
- el.onclick=()=>{if(id==='names')who=i;else ride=i;build();refresh()}
+ el.onclick=()=>{if(id==='names'){who=i;const url=new URL(location.href);url.searchParams.set('rider',['finn','jane','momo','yaya'][i]);history.replaceState(null,'',url)} else ride=i;build();refresh()}
 })
 function showroom(on){
  garage=on;document.body.classList.toggle('show',on)
  $('store').hidden=!on;$('home').hidden=on;$('view').textContent=on?'返回山谷':'切换视角'
- if(on){room.add(bike);turn=2.28;refresh()}
+ if(on){room.add(bike);turn=2.56;refresh()}
  else{scene.add(bike);try{localStorage.valleyGear=JSON.stringify([who,ride])}catch{}}
 }
 $('gear').onclick=()=>showroom(true);$('use').onclick=()=>{showroom(false);start(2)}
 let dragX
 $('world').onpointerdown=e=>{if(garage){dragX=e.clientX;$('world').setPointerCapture(e.pointerId)}}
 $('world').onpointermove=e=>{if(garage&&$('world').hasPointerCapture(e.pointerId)){turn+=(e.clientX-dragX)*.014;dragX=e.clientX}}
+const riderIndex=['finn','jane','momo','yaya'].indexOf(new URLSearchParams(location.search).get('rider'));if(riderIndex>=0){who=riderIndex;build()}
 if(location.hash==='#garage')showroom(true)
 function animate(t){
  requestAnimationFrame(animate)
@@ -360,7 +367,7 @@ function animate(t){
  pedal.position.copy(f.position);pedal.position.y-=.068
  arm.position.set(s*.112,.365+.085*Math.cos(a),-.085*Math.sin(a));arm.rotation.x=a+Math.PI/2
  let hip=new T.Vector3(s*.17,.95,.1),k=new T.Vector3(s*.2,.65+.11*Math.cos(a),-.24-.13*Math.sin(a))
- for(let [m,start,end] of [[u,hip,k],[l,k,f.position]]){m.position.copy(start).lerp(end,.5);m.scale.z=start.distanceTo(end)+.04;m.lookAt(bike.localToWorld(end.clone()))}
+ for(let [m,start,end] of [[u,hip,k],[l,k,f.position]]){m.position.copy(start).lerp(end,.5);m.scale.z=(start.distanceTo(end)+.04)*(who===3&&m===u?.62:1);m.lookAt(bike.localToWorld(end.clone()))}
  }
 
  if(garage){
