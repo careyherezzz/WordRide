@@ -60,13 +60,40 @@ const fur=0x11131a,gold=0xffbf33
 const tailPath=new T.CatmullRomCurve3([[0,0,0],[.17,.11,.22],[.315,.24,.54],[.335,.37,.89],[.22,.61,1.02],[.065,.705,.94]].map(a=>new T.Vector3(...a)))
 const tailGeo=new T.TubeGeometry(tailPath,25,.063,8,false),band=new T.CylinderGeometry(.262,.236,.093,18)
 let tail,cloak
+const faceGeo=new T.SphereGeometry(1,40,28),verts=faceGeo.attributes.position
+for(let i=0;i<verts.count;i++){let y=verts.getY(i);verts.setX(i,verts.getX(i)*(1+.26*Math.min(y,0)))}
+faceGeo.computeVertexNormals()
+function royalFace(){
+ if(!materials.face){
+ const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=512
+ const c=canvas.getContext('2d')
+ c.fillStyle='#ffa877';c.fillRect(0,0,1024,512);c.translate(768,256)
+ const path=(d,col)=>{c.fillStyle=col;c.fill(new Path2D(d))}
+ const dot=(x,y,r,col)=>{c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=col;c.fill()}
+ for(let s of [-1,1]){
+ c.save();c.scale(s,1)
+ path('M22 -9 Q48 -34 80 -20 L89 -26 Q82 13 28 11Z','#251923')
+ path('M23 1 Q46 -28 78 -12 Q72 19 24 13Z','#fffaf5')
+ dot(49,-1,17,'#473d47');dot(49,-4,12,'#221b29');dot(43,-10,5,'white')
+ path('M19 -35 Q53 -61 86 -40 Q55 -49 22 -26Z','#492a24')
+ path('M54 27 Q80 14 98 25 Q73 39 54 27','#f88868')
+ c.restore()}
+ path('M-11 28 L11 28 L2 35Z','#c86945')
+ path('M-58 47 Q0 63 58 43 Q5 112 -58 47','#792c34')
+ path('M-31 69 Q0 60 28 68 Q0 86 -31 69','#fa7972')
+ path('M-46 52 Q0 62 47 49 L35 56 L29 67 L24 58 Q0 63 -24 60 L-30 69 L-35 57Z','#fffdf3')
+ let tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace
+ materials.face=new T.MeshStandardMaterial({map:tex,emissiveMap:tex,emissive:0xffffff,emissiveIntensity:.32})
+ }
+ mesh(bike,faceGeo,'face',0,1.778,-.345,.326,.351,.308)
+}
 function build(){
  tail=cloak=null;
  bike.clear();bike.rotation.set(0,0,0);bike.position.set(0,0,0);bike.updateMatrixWorld()
  legs=[];wheels=[]
  let mt=ride===0,road=ride===1,retro=ride===2,city=ride===3,bmx=ride===4
  let paint=[0xe55823,0x008dba,0x579d84,0x3c4771,0xffaf14][ride],metal=0xbfc9c5,leather=retro?0x873f22:ink
- let shirt=[0x167967,0xffbb32,0x4469aa,0x252747][who],skin=[0xe39968,0xffc399,0xfffdf5,0xe59663][who]
+ let shirt=[0x167967,0xffbb32,0x4469aa,0x252747][who],skin=[0xe39968,0xffc399,0xfffdf5,0xf69b66][who]
  const oval=(...a)=>mesh(bike,round,...a),R=(a,b,c=ink,w=.037)=>rod(a,b,c,w)
  radius=bmx?.278:.38
  let length=bmx?.48:.59,bar=road?.99:retro||bmx?1.14:1.06,wide=road?.235:.34
@@ -107,10 +134,10 @@ function build(){
  oval(shirt,0,1.26,-.073,who===3?.385:.319,.384,.234).rotation.x=-.52
  oval(cream,0,1.47,-.21,.28,.094,.22)
  let cat=who===2,queen=who===3,human=who<2,hair=who?0xb02326:0xd23a13
- oval(skin,0,1.76,-.32,human?.286:.36,human?.316:.33,.301)
+ if(queen)royalFace();else oval(skin,0,1.76,-.32,human?.286:.36,human?.316:.33,.301)
  for(let q of [-1,1]){
- oval(ink,q*.116,1.757,-.593,.034,.056,.024);oval(0xffffff,q*.116,1.779,-.614,.011,.014,.009)
- oval(0xf68471,q*.18,1.684,-.552,.052,.022,.024)
+ if(!queen){oval(ink,q*.116,1.757,-.593,.034,.056,.024);oval(0xffffff,q*.116,1.779,-.614,.011,.014,.009)
+ oval(0xf68471,q*.18,1.684,-.552,.052,.022,.024)}
  if(human){
  oval(skin,q*.272,1.744,-.302,.057,.075,.061)
  oval(hair,q*.24,1.868,-.349,.073,.137,.154)
@@ -124,8 +151,7 @@ function build(){
  const silver=0xf8eee8
  oval(silver,q*.276,1.835,-.253,.121,.236,.205)
  oval(silver,q*.151,1.998,-.433,.213,.105,.166).rotation.z=-q*.45
- box(bike,0x392432,q*.117,1.834,-.601,.13,.026,.024).rotation.z=q*.26
- mesh(bike,cone,0xffffff,q*.059,1.64,-.62,.023,.056,.019).rotation.x=Math.PI
+ oval(silver,q*.275,1.96,-.357,.109,.177,.174).rotation.z=q*.55
  for(let j=0;j<6;j++)oval(j===4?gold:j%2?silver:0xdacfd3,q*(.245+.018*Math.sin(j*3)),1.686-.073*j,-.462,.069,j===4?.043:.094,.071).rotation.z=q*(j%2?.39:-.39)
  R([0,1.36,-.33],[q*.18,1.446,-.375],gold,.026)
  }
@@ -147,9 +173,7 @@ function build(){
  mesh(tail,tailGeo,fur,0,0,0);ball(tail,fur,.065,.705,.94,.064,.064,.064)
  }else{
  oval(0xf3e7e2,0,1.854,-.19,.356,.318,.289)
- oval(0x411825,0,1.651,-.58,.112,.064,.031)
- box(bike,0xfffafa,0,1.667,-.61,.164,.023,.014)
- oval(0xf26b68,0,1.613,-.604,.052,.017,.01)
+
  mesh(bike,band,gold,0,2.079,-.31,1.22,1.08,1.22)
  for(let j=0;j<8;j++){
  let a=j*Math.PI/4,x=.266*Math.sin(a),z=-.31+.266*Math.cos(a),h=j%2?.14:.21
@@ -323,7 +347,7 @@ $('entry').oninput=()=>{
  show()
 }
 const room=new T.Scene(),key=new T.DirectionalLight(0xffeed4,2.3)
-key.position.set(3,6,-4);room.add(key,new T.HemisphereLight(0xfffbea,0xd0edea,1.72))
+key.position.set(3,6,4);room.add(key,new T.HemisphereLight(0xfffbea,0xd0edea,1.72))
 key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.1,far:20});key.shadow.camera.updateProjectionMatrix();key.shadow.normalBias=.012
 mesh(room,new T.CylinderGeometry(1.32,1.36,.105,56),0xffffdf,0,-.054,0).receiveShadow=true
 mesh(room,new T.CylinderGeometry(1.345,1.31,.055,56),0x226654,0,-.133,0)
@@ -376,7 +400,7 @@ function animate(t){
  let distance=max(3.78,3.55*h/max(105,h-top-bottom),3.25*h/(side?w*.51:w))
  cam.position.set(0,1.17+distance*.21,distance);cam.lookAt(0,1.16,0)
  cam.setViewOffset(w,h,side?w*.235:0,(bottom-top)*.5,w,h)
- renderer.render(room,cam);return
+ key.position.z=who===3?4:-4;renderer.render(room,cam);return
  }
  mix+=(angle-mix)*min(1,dt*2.6)
  let x=X(pos),y=Y(pos),mobile=cam.aspect<.88
