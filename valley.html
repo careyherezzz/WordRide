@@ -21,7 +21,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 --><!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>WordRide • Alpine Valley</title><style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#bcded6;color:#fffef1;font:600 15px system-ui}main{position:relative;height:100dvh;overflow:hidden;background:linear-gradient(#6fbada,#ffefcb 48%)}canvas{position:absolute}aside{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#102b364d,transparent 22%,transparent 55%,#071f28b8)}header{display:flex;justify-content:space-between;align-items:center;position:absolute;inset:4% 5% auto}strong{font:italic 900 26px Arial;letter-spacing:-1px}small{display:block;letter-spacing:2px;font-size:11px;margin-top:4px}button{border:none;font:inherit;color:#fff;background:#102e30c9;border-radius:40px;padding:12px 18px;cursor:pointer}button:hover{filter:brightness(1.15)}footer{position:absolute;bottom:1%;width:100%;text-align:center;font-size:10px;font-weight:400}section{position:absolute;bottom:7%;left:6%;right:6%;text-shadow:0 2px 12px #132d2f80}h1{font:italic 800 clamp(42px,7vw,98px)/1 Arial;letter-spacing:-.055em;margin:9px 0 18px}#go{color:#193630;background:#ffdc68;padding:15px 28px;margin-right:9px}article{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);width:min(94%,440px);background:#fffdf1f7;color:#173a38;border-radius:22px;padding:15px 20px;box-shadow:0 7px 24px #112d2933}input{font:600 18px system-ui;width:100%;margin-top:8px;border:0;border-bottom:2px solid #82ad99;padding:7px;background:none;outline:none}b{font-size:24px}em{float:right;font-style:normal;margin-top:6px}i{color:#109770;font-style:normal}#stat{background:#173835bc;padding:7px 14px;border-radius:20px}#stat:empty{display:none}@media(max-height:500px){article{padding:6px 16px}input{margin:0}header{top:2%}small{display:none}strong{font-size:20px}}
-</style><main><canvas id="world"></canvas><aside></aside><header><div><strong>WordRide</strong><small>Carey Studio</small></div><button id="stat" aria-label="退出预览"></button><button id="view">切换视角</button></header><section id="home"><small id="tag">01　/　山谷骑行　 ·　视觉预览</small><h1>Alpine Valley</h1><button id="go">开始骑行　→</button><button id="tour">自动漫游</button></section><footer id="foot">这是个人创作作品，仅用于语言学习，无任何商业用途</footer><article hidden id="panel"><em id="gloss"></em><b id="word"></b><input id="entry" autocomplete="off" spellcheck=false autocapitalize=none autocorrect=off placeholder="输入英文加速" lang=en></article></main><script>
+#gear{margin-left:7px;background:#fffbeb;color:#174744}#store{bottom:4%;text-shadow:none;width:min(94%,470px);left:50%;transform:translateX(-50%);text-align:center;color:#163833;background:#fffdf3f7;padding:14px;border-radius:22px}#store div{display:flex;gap:5px;margin:9px 0}#store button{flex:1;font-size:14px;padding:11px 0;border-radius:12px;color:#22463f;background:#e7efe6}#store button[aria-pressed=true]{color:white;background:#147365}#store #use{width:100%;background:#ffd45b;padding:13px}#store span{font-size:12px;color:#47746b}#world{touch-action:none}body.show main{background:radial-gradient(ellipse at 50% 43%,#faf6cc,#88c3af 70%,#4f887b)}body.show aside{display:none}body.show strong,body.show small{color:#173e38}body.show canvas{cursor:grab}#store label{font-size:13px}#store label span{margin-left:10px}
+@media(max-width:455px){#home button{font-size:13px;padding:12px}#gear{margin-left:5px}#go{margin-right:5px}}@media(max-height:550px){#store{bottom:8%;max-height:82%;overflow:auto;left:auto;right:2%;transform:none;width:45%}#store button{font-size:12px}#store span{display:none}} 
+</style><main><canvas id="world"></canvas><aside></aside><header><div><strong>WordRide</strong><small>Carey Studio</small></div><button id="stat" aria-label="退出预览"></button><button id="view">切换视角</button></header><section id="home"><small id="tag">01　/　山谷骑行　 ·　视觉预览</small><h1>Alpine Valley</h1><button id="go">开始骑行　→</button><button id="tour">自动漫游</button><button id="gear">我的车库</button></section><section hidden id="store"><label id="caption"></label><span>　左右拖动旋转</span><div id="names"></div><div id="cycles"></div><button id="use">选好啦，去试骑　→</button></section><footer id="foot">这是个人创作作品，仅用于语言学习，无任何商业用途</footer><article hidden id="panel"><em id="gloss"></em><b id="word"></b><input id="entry" autocomplete="off" spellcheck=false autocapitalize=none autocorrect=off placeholder="输入英文加速" lang=en></article></main><script>
 console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
@@ -50,29 +52,91 @@ function rod(a,b,c,r=.05){
  const v=new T.Vector3(...a),w=new T.Vector3(...b),mid=v.clone().lerp(w,.5)
  let m=box(bike,c,...mid.toArray(),r,r,v.distanceTo(w));m.lookAt(w);return m
 }
-let tire=new T.TorusGeometry(.34,.041,7,30)
-for(let s of [-1,1]){
- let z=s*.58,g=new T.Group();bike.add(g);g.position.set(0,.38,z);wheels.push(g)
- mesh(g,tire,ink,0,0,0).rotation.y=Math.PI/2
- for(let j=0;j<6;j++)box(g,0x9eaabb,0,0,0,.014,.65,.014).rotation.x=j*Math.PI/6
- rod([0,.38,z],[0,.38,0],red);rod([0,.38,z],[0,.89,-.43],red);rod([0,.38,z],[0,.88,.15],red)
- rod([0,.89,-.43],[0,1.04,-.51],ink)
- rod([0,1.04,-.51],[s*.33,1.04,-.51],ink)
- rod([s*.215,1.38,-.24],[s*.34,1.11,-.15],0xeee6ca,.145)
- rod([s*.34,1.11,-.15],[s*.33,1.04,-.51],cream,.1)
- legs.push([s,box(bike,ink,0,0,0,.17,.18,.48),box(bike,0x335171,0,0,0,.126,.13,.42),box(bike,cream,0,0,0,.15,.105,.26)])
+let who=0,ride=0,garage=false,turn=2.28,radius=.38
+try{let a=JSON.parse(localStorage.valleyGear);if([0,1,2,3].includes(a[0])&&[0,1,2,3,4].includes(a[1]))[who,ride]=a}catch{}
+const ring=new T.TorusGeometry(1,.028,5,32),round=new T.IcosahedronGeometry(1,1)
+const tires=[.052,.021,.035,.033,.046].map((a,i)=>new T.TorusGeometry((i===4?.278:.38)-a,a,8,36))
+function build(){
+ bike.clear();bike.rotation.set(0,0,0);bike.position.set(0,0,0);bike.updateMatrixWorld()
+ legs=[];wheels=[]
+ let mt=ride===0,road=ride===1,retro=ride===2,city=ride===3,bmx=ride===4
+ let paint=[0xe55823,0x008dba,0x579d84,0x3c4771,0xffaf14][ride],metal=0xbfc9c5,leather=retro?0x873f22:ink
+ let shirt=[0x167967,0xffbb32,0x4469aa,0x6b4aa3][who],skin=[0xe39968,0xffc399,0xf7ad4e,0x75d6a9][who]
+ const oval=(...a)=>mesh(bike,round,...a),R=(a,b,c=ink,w=.037)=>rod(a,b,c,w)
+ radius=bmx?.278:.38
+ let length=bmx?.48:.59,bar=road?.99:retro||bmx?1.14:1.06,wide=road?.235:.34
+ let seat=[0,.89,.14],rear=[0,radius,length],head=[0,bmx?.69:.89,-.45],crank=[0,.365,0]
+ for(let q of [-1,1]){
+ let z=q*length,g=new T.Group();bike.add(g);g.position.set(0,radius,z);wheels.push(g)
+ mesh(g,tires[ride],0x1b2630,0,0,0).rotation.y=Math.PI/2
+ let d=radius-(bmx?.082:.066)
+ mesh(g,ring,retro?cream:road?ink:metal,0,0,0,d,d,d).rotation.y=Math.PI/2
+ for(let j=0;j<8;j++)box(g,bmx?ink:metal,0,0,0,.009,d*2,.01).rotation.x=j*Math.PI/8
+ R([-.083,radius,z],[.083,radius,z],ink,.06)
+ R([q*.065,radius,length],seat,paint);R([q*.065,radius,length],crank,paint)
+ R([q*.064,radius,-length],head,mt?ink:paint,mt?.061:.034)
+ if(mt)R([q*.038,.57,-.54],[q*.016,.75,-.484],0xe3bc6a,.065)
+ R([0,bar,-.54],[q*wide,bar,-.54],metal)
+ if(road){R([q*wide,bar,-.54],[q*wide,.87,-.62]);R([q*wide,.87,-.62],[q*wide,.82,-.48])}
+ if(bmx)R([0,.94,-.52],[q*wide,bar,-.54])
+ R([q*(wide-.09),bar,-.54],[q*(wide+.05),bar,-.54],leather,.054)
+ if(city){R([q*.06,radius,length],[q*.08,.82,.68]);box(bike,0xaa6336,q*.14,.69,.54,.16,.31,.32);box(bike,0xe7b56d,q*.14,.806,.54,.18,.075,.34)}
+ let hand=[q*wide,bar,-.54],elbow=[q*.345,1.12,-.185]
+ R([q*.18,1.38,-.22],elbow,shirt,.158);R(elbow,hand,skin,.111);oval(leather,...hand,.083,.08,.09)
+ legs.push([q,box(bike,ink,0,0,0,.16,.185,.48),box(bike,0x334659,0,0,0,.122,.135,.42),box(bike,cream,0,0,0,.15,.105,.26),box(bike,ink,0,0,0,.034,.04,.17),box(bike,ink,0,0,0,.16,.032,.09)])
+ }
+ R(crank,head,paint,mt?.093:.058);R(crank,seat,paint,.052);R(rear,crank,ink,.022)
+ R([0,retro?.53:bmx?.66:.8,.095],head,paint,.05);R(head,[0,bar,-.54],ink,.044)
+ if(retro){box(bike,0xd29553,0,1,-.76,.47,.25,.31);for(let j of [.92,1,1.1])box(bike,0xffd491,0,j,-.76,.49,.023,.33)}
+ if(city)box(bike,metal,0,.835,.55,.24,.03,.48)
+ mesh(bike,ring,ink,.105,.365,0,.11,.11,.11).rotation.y=Math.PI/2
+ R([-.12,.365,0],[.12,.365,0],metal,.049)
+ oval(leather,0,.907,.12,.15,.06,.21)
+ oval(ink,0,.99,.09,.25,.17,.205)
+ oval(shirt,0,1.26,-.073,.319,.384,.234).rotation.x=-.52
+ oval(cream,0,1.47,-.21,.28,.094,.22)
+ let cat=who===2,sprout=who===3,human=who<2,hair=who?0xb02326:0xd23a13
+ oval(skin,0,1.76,-.32,human?.286:.36,human?.316:.33,.301)
+ for(let q of [-1,1]){
+ oval(ink,q*.116,1.757,-.593,.034,.056,.024);oval(0xffffff,q*.116,1.779,-.614,.011,.014,.009)
+ oval(0xf68471,q*.18,1.684,-.552,.052,.022,.024)
+ if(human){
+ oval(skin,q*.272,1.744,-.302,.057,.075,.061)
+ oval(hair,q*.24,1.868,-.349,.073,.137,.154)
+ box(bike,hair,q*.112,1.837,-.59,.088,.022,.016).rotation.z=q*.09
+ }else if(cat){
+ mesh(bike,cone,skin,q*.229,2.016,-.305,.152,.325,.14).rotation.z=-q*.22
+ mesh(bike,cone,0xe97460,q*.232,2.027,-.364,.094,.214,.096).rotation.z=-q*.22
+ oval(cream,q*.055,1.662,-.595,.08,.064,.044)
+ for(let k=0;k<2;k++)R([q*.156,1.646+k*.044,-.59],[q*.387,1.6+k*.105,-.52],ink,.009)
+ }else{
+ oval(0x298777,q*.335,1.88,-.29,.092,.215,.087).rotation.z=-q*.92
+ oval(0xfbf0ad,q*.283,1.345,.118,.11,.265,.094).rotation.z=-q*.72
+ oval(0x95c83a,q*.117,2.215,-.302,.081,.177,.064).rotation.z=-q*1.06
+ }
+ }
+ if(human){
+ oval(hair,0,1.828,-.217,.308,.294,.288)
+ for(let j=0;j<6;j++)oval(j%2?hair:0xe84922,(j-2.5)*.085,1.965+.025*Math.sin(j),-.475,.085,.135,.119).rotation.z=.44
+ if(who===1){oval(0xffcd47,0,1.943,.06,.125,.11,.12);for(let j=0;j<4;j++)oval(hair,.043*j,1.951-j*.125,.18+j*.065,.136-j*.015,.184,.125)}
+ else for(let j=-2;j<3;j++)oval(hair,j*.095,1.785,-.028,.106,.105,.105)
+ oval(who?0x244d62:0xffcf42,0,2.064,-.304,.33,.174,.326)
+ for(let q of [-1,1])oval(ink,q*.107,2.218,-.31,.028,.017,.134)
+ }else if(cat){
+ oval(0x84412b,0,1.705,-.642,.042,.028,.024)
+ for(let j=-1;j<=1;j++)oval(0xb9632a,j*.077,1.979,-.533,.028,.083,.025)
+ for(let j=0;j<11;j++)oval(j>8?cream:j%3?skin:0xca6822,.15+.19*Math.sin(j*.25),1+j*.052,.237+.05*j,.068,.073,.078)
+ }else{
+ R([0,2,-.31],[0,2.24,-.31],0x477e40,.04)
+ oval(cream,0,1.973,-.551,.047,.064,.028)
+ }
+ if(!cat)for(let q of [-1,1])R([0,1.62,-.6],[q*.048,1.634,-.593],0x883e37,.013)
+ box(bike,who===1?0x23545b:0x994428,0,1.275,.17,.408,.425,.205).rotation.x=-.48
+ box(bike,who===1?0x328675:0xef883b,0,1.25,.281,.34,.2,.085).rotation.x=-.48
+ box(bike,cream,0,1.263,.334,.114,.039,.025)
+ bike.traverse(o=>{o.castShadow=true;o.receiveShadow=true})
 }
-rod([0,.38,0],[0,.9,.15],red)
-ball(bike,ink,0,.96,.13,.29,.2,.23)
-ball(bike,0xfff3dc,0,1.25,-.06,.346,.43,.25).rotation.x=-.55
-ball(bike,cream,0,1.64,-.34,.226,.26,.225)
-ball(bike,ink,0,1.69,-.29,.254,.23,.237)
-ball(bike,0xffbe24,0,1.82,-.35,.29,.185,.302)
-for(let s of [-1,1])box(bike,ink,s*.085,1.974,-.35,.04,.019,.19)
-box(bike,0xb7491b,0,1.31,.182,.46,.47,.23).rotation.x=-.48
-box(bike,0xf28b32,0,1.28,.31,.38,.23,.09).rotation.x=-.48
-box(bike,cream,0,1.31,.36,.18,.045,.025)
-ball(bike,0x3d4350,0,.003,.03,.145,.009,.8);for(let q of [-1,1]){box(bike,0x6f3921,q*.15,1.31,.314,.032,.39,.04).rotation.x=-.48;box(bike,cream,q*.15,1.27,.36,.047,.05,.035)}
+build()
 const {sin,cos,abs,max,min}=Math,V=T.Vector3
 let seed=932,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),pick=a=>a[Math.floor(rand()*a.length)]
 const X=s=>4*sin(s*.095)+2.8*sin(.17*s-1),Y=s=>.6*cos(s*.15)+.45*sin(.25*s)+1.5
@@ -209,13 +273,38 @@ function start(n){
  if(n===1)$('entry').focus()
 }
 $('go').onclick=()=>start(1);$('tour').onclick=()=>start(2)
-$('view').onclick=()=>{angle=1-angle;if(mode===1)$('entry').focus()}
+$('view').onclick=()=>{if(garage)return showroom(false);angle=1-angle;if(mode===1)$('entry').focus()}
 $('entry').oninput=()=>{
  let v=$('entry').value.toLowerCase(),w=words[index].split(' ')[0]
  if(w.startsWith(v))bonus=4
  if(v===w){index++;$('entry').value='';if(index===6){mode=3;$('entry').blur();$('panel').hidden=true;return}}
  show()
 }
+const room=new T.Scene(),key=new T.DirectionalLight(0xffeed4,2.3)
+key.position.set(3,6,-4);room.add(key,new T.HemisphereLight(0xfffbea,0xd0edea,1.72))
+key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.1,far:20});key.shadow.camera.updateProjectionMatrix();key.shadow.normalBias=.012
+mesh(room,new T.CylinderGeometry(1.32,1.36,.105,56),0xffffdf,0,-.054,0).receiveShadow=true
+mesh(room,new T.CylinderGeometry(1.345,1.31,.055,56),0x226654,0,-.133,0)
+const people=['Finn','Ruby','橘子','芽团'],vehicles=['山地','公路','复古','城市','BMX']
+function refresh(){
+ $('caption').textContent=['红发少年 Finn','红发少女 Ruby','橘猫 · 橘子','森林精灵 · 芽团'][who]+'  /  '+vehicles[ride]
+ for(let id of ['names','cycles'])Array.from($(id).children).forEach((el,i)=>el.setAttribute('aria-pressed',i===(id==='names'?who:ride)))
+}
+for(let [id,arr] of [['names',people],['cycles',vehicles]])arr.forEach((n,i)=>{
+ let el=document.createElement('button');el.textContent=n;$(id).append(el)
+ el.onclick=()=>{if(id==='names')who=i;else ride=i;build();refresh()}
+})
+function showroom(on){
+ garage=on;document.body.classList.toggle('show',on)
+ $('store').hidden=!on;$('home').hidden=on;$('view').textContent=on?'返回山谷':'切换视角'
+ if(on){room.add(bike);turn=2.28;refresh()}
+ else{scene.add(bike);try{localStorage.valleyGear=JSON.stringify([who,ride])}catch{}}
+}
+$('gear').onclick=()=>showroom(true);$('use').onclick=()=>{showroom(false);start(2)}
+let dragX
+$('world').onpointerdown=e=>{if(garage){dragX=e.clientX;$('world').setPointerCapture(e.pointerId)}}
+$('world').onpointermove=e=>{if(garage&&$('world').hasPointerCapture(e.pointerId)){turn+=(e.clientX-dragX)*.014;dragX=e.clientX}}
+if(location.hash==='#garage')showroom(true)
 function animate(t){
  requestAnimationFrame(animate)
  let dt=min(.13,(t-last)/1000);last=t;time+=dt;wind.value=time*2
@@ -227,14 +316,25 @@ function animate(t){
  let yaw=-Math.atan((X(pos+.2)-X(pos-.2))/.4)
  bike.position.set(...point(pos,0,.103));bike.rotation.order='YXZ';bike.rotation.y=yaw;bike.rotation.x=Math.atan((Y(pos+.2)-Y(pos-.2))/.4)
  bike.rotation.z=.024*sin(pos*3)+speed*.018*(X(pos+3)+X(pos-3)-2*X(pos))
- for(let wheel of wheels)wheel.rotation.x=-pos/.34
- for(let [s,u,l,f] of legs){
+ if(garage){bike.position.set(0,0,0);bike.rotation.set(0,turn,0)}
+ for(let wheel of wheels)wheel.rotation.x=-pos/radius
+ for(let [s,u,l,f,arm,pedal] of legs){
  let a=pos*1.8+(s>0?Math.PI:0)
- f.position.set(s*.18,.33+.17*Math.cos(a),-.17*Math.sin(a))
+ f.position.set(s*.18,.433+.17*Math.cos(a),-.17*Math.sin(a))
+ pedal.position.copy(f.position);pedal.position.y-=.068
+ arm.position.set(s*.112,.365+.085*Math.cos(a),-.085*Math.sin(a));arm.rotation.x=a+Math.PI/2
  let hip=new T.Vector3(s*.17,.95,.1),k=new T.Vector3(s*.2,.65+.11*Math.cos(a),-.24-.13*Math.sin(a))
  for(let [m,start,end] of [[u,hip,k],[l,k,f.position]]){m.position.copy(start).lerp(end,.5);m.scale.z=start.distanceTo(end)+.04;m.lookAt(bike.localToWorld(end.clone()))}
  }
 
+ if(garage){
+ let w=renderer.domElement.clientWidth,h=renderer.domElement.clientHeight,side=h<=550
+ let top=side?15:73,bottom=side?10:h-$('store').getBoundingClientRect().top
+ let distance=max(3.78,3.55*h/max(105,h-top-bottom),3.25*h/(side?w*.51:w))
+ cam.position.set(0,1.17+distance*.21,distance);cam.lookAt(0,1.16,0)
+ cam.setViewOffset(w,h,side?w*.235:0,(bottom-top)*.5,w,h)
+ renderer.render(room,cam);return
+ }
  mix+=(angle-mix)*min(1,dt*2.6)
  let x=X(pos),y=Y(pos),mobile=cam.aspect<.88
  let a=(mobile?-.39:.58)+.055*sin(time*.29),r=mobile?13:16
@@ -243,7 +343,7 @@ function animate(t){
  let aim=new V(x+(mobile?2.8:-.5),y+.55,-pos-4.5).lerp(new V(X(pos+2)*.7+x*.3,y+1.2,-pos-2.4),mix)
  cam.lookAt(aim)
  let h=renderer.domElement.clientHeight,w=renderer.domElement.clientWidth
- cam.setViewOffset(w,h,0,mode===1?$('panel').offsetHeight*.46:--h*.014,w,h)
+ cam.setViewOffset(w,h,0,mode===1?$('panel').offsetHeight*.46:h*.014,w,h)
  sun.position.set(x+20,y+32,-pos+9);sun.target.position.set(x,y,-pos-7)
  renderer.render(scene,cam)
 }
