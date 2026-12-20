@@ -56,12 +56,17 @@ let who=0,ride=0,garage=false,turn=2.28,radius=.38
 try{let a=JSON.parse(localStorage.valleyGear);if([0,1,2,3].includes(a[0])&&[0,1,2,3,4].includes(a[1]))[who,ride]=a}catch{}
 const ring=new T.TorusGeometry(1,.028,5,32),round=new T.IcosahedronGeometry(1,1)
 const tires=[.052,.021,.035,.033,.046].map((a,i)=>new T.TorusGeometry((i===4?.278:.38)-a,a,8,36))
+const fur=0x11131a,gold=0xffbf33
+const tailPath=new T.CatmullRomCurve3([[0,0,0],[.17,.11,.22],[.315,.24,.54],[.335,.37,.89],[.22,.61,1.02],[.065,.705,.94]].map(a=>new T.Vector3(...a)))
+const tailGeo=new T.TubeGeometry(tailPath,25,.063,8,false),band=new T.CylinderGeometry(.262,.236,.093,18)
+let tail,cloak
 function build(){
+ tail=cloak=null;
  bike.clear();bike.rotation.set(0,0,0);bike.position.set(0,0,0);bike.updateMatrixWorld()
  legs=[];wheels=[]
  let mt=ride===0,road=ride===1,retro=ride===2,city=ride===3,bmx=ride===4
  let paint=[0xe55823,0x008dba,0x579d84,0x3c4771,0xffaf14][ride],metal=0xbfc9c5,leather=retro?0x873f22:ink
- let shirt=[0x167967,0xffbb32,0x4469aa,0x6b4aa3][who],skin=[0xe39968,0xffc399,0xf7ad4e,0x75d6a9][who]
+ let shirt=[0x167967,0xffbb32,0x4469aa,0x075748][who],skin=[0xe39968,0xffc399,0xfffdf5,0x75d6a9][who]
  const oval=(...a)=>mesh(bike,round,...a),R=(a,b,c=ink,w=.037)=>rod(a,b,c,w)
  radius=bmx?.278:.38
  let length=bmx?.48:.59,bar=road?.99:retro||bmx?1.14:1.06,wide=road?.235:.34
@@ -81,9 +86,16 @@ function build(){
  if(bmx)R([0,.94,-.52],[q*wide,bar,-.54])
  R([q*(wide-.09),bar,-.54],[q*(wide+.05),bar,-.54],leather,.054)
  if(city){R([q*.06,radius,length],[q*.08,.82,.68]);box(bike,0xaa6336,q*.14,.69,.54,.16,.31,.32);box(bike,0xe7b56d,q*.14,.806,.54,.18,.075,.34)}
- let hand=[q*wide,bar,-.54],elbow=[q*.345,1.12,-.185]
- R([q*.18,1.38,-.22],elbow,shirt,.158);R(elbow,hand,skin,.111);oval(leather,...hand,.083,.08,.09)
- legs.push([q,box(bike,ink,0,0,0,.16,.185,.48),box(bike,0x334659,0,0,0,.122,.135,.42),box(bike,cream,0,0,0,.15,.105,.26),box(bike,ink,0,0,0,.034,.04,.17),box(bike,ink,0,0,0,.16,.032,.09)])
+ let warrior=who===3;let hand=[q*wide,bar,-.54],elbow=[q*(warrior?.415:.345),1.12,-.185]
+ if(warrior){
+ R([q*.325,1.39,-.2],elbow,skin,.19);R(elbow,hand,shirt,.155)
+ oval(skin,q*.37,1.245,-.19,.124,.174,.128)
+ oval(gold,q*.36,1.383,-.2,.226,.136,.209)
+ oval(shirt,q*.35,1.43,-.2,.217,.145,.202)
+ oval(gold,q*.48,1.484,-.19,.048,.093,.108).rotation.z=-q*.65
+ oval(gold,q*(wide*.72+.415*.28),bar*.72+.314,-.44,.104,.108,.052)
+ }else{R([q*.18,1.38,-.22],elbow,shirt,.158);R(elbow,hand,skin,.111);}oval(leather,...hand,.083,.08,.09)
+ legs.push([q,box(bike,ink,0,0,0,warrior?.209:.16,warrior?.23:.185,.48),box(bike,0x334659,0,0,0,.122,.135,.42),box(bike,cream,0,0,0,.15,.105,.26),box(bike,ink,0,0,0,.034,.04,.17),box(bike,ink,0,0,0,.16,.032,.09)])
  }
  R(crank,head,paint,mt?.093:.058);R(crank,seat,paint,.052);R(rear,crank,ink,.022)
  R([0,retro?.53:bmx?.66:.8,.095],head,paint,.05);R(head,[0,bar,-.54],ink,.044)
@@ -93,7 +105,7 @@ function build(){
  R([-.12,.365,0],[.12,.365,0],metal,.049)
  oval(leather,0,.907,.12,.15,.06,.21)
  oval(ink,0,.99,.09,.25,.17,.205)
- oval(shirt,0,1.26,-.073,.319,.384,.234).rotation.x=-.52
+ oval(shirt,0,1.26,-.073,who===3?.385:.319,.384,.234).rotation.x=-.52
  oval(cream,0,1.47,-.21,.28,.094,.22)
  let cat=who===2,sprout=who===3,human=who<2,hair=who?0xb02326:0xd23a13
  oval(skin,0,1.76,-.32,human?.286:.36,human?.316:.33,.301)
@@ -105,14 +117,14 @@ function build(){
  oval(hair,q*.24,1.868,-.349,.073,.137,.154)
  box(bike,hair,q*.112,1.837,-.59,.088,.022,.016).rotation.z=q*.09
  }else if(cat){
- mesh(bike,cone,skin,q*.229,2.016,-.305,.152,.325,.14).rotation.z=-q*.22
+ mesh(bike,cone,fur,q*.229,2.016,-.305,.152,.325,.14).rotation.z=-q*.22
  mesh(bike,cone,0xe97460,q*.232,2.027,-.364,.094,.214,.096).rotation.z=-q*.22
- oval(cream,q*.055,1.662,-.595,.08,.064,.044)
+ oval(0xffffff,q*.055,1.662,-.595,.08,.064,.044)
  for(let k=0;k<2;k++)R([q*.156,1.646+k*.044,-.59],[q*.387,1.6+k*.105,-.52],ink,.009)
  }else{
  oval(0x298777,q*.335,1.88,-.29,.092,.215,.087).rotation.z=-q*.92
- oval(0xfbf0ad,q*.283,1.345,.118,.11,.265,.094).rotation.z=-q*.72
- oval(0x95c83a,q*.117,2.215,-.302,.081,.177,.064).rotation.z=-q*1.06
+ box(bike,0x114936,q*.115,1.833,-.604,.129,.03,.029).rotation.z=q*.28
+ oval(0x95c83a,q*.117,2.365,-.302,.081,.177,.064).rotation.z=-q*1.06
  }
  }
  if(human){
@@ -123,17 +135,41 @@ function build(){
  oval(who?0x244d62:0xffcf42,0,2.064,-.304,.33,.174,.326)
  for(let q of [-1,1])oval(ink,q*.107,2.218,-.31,.028,.017,.134)
  }else if(cat){
- oval(0x84412b,0,1.705,-.642,.042,.028,.024)
- for(let j=-1;j<=1;j++)oval(0xb9632a,j*.077,1.979,-.533,.028,.083,.025)
- for(let j=0;j<11;j++)oval(j>8?cream:j%3?skin:0xca6822,.15+.19*Math.sin(j*.25),1+j*.052,.237+.05*j,.068,.073,.078)
+ oval(0xee8989,0,1.705,-.642,.042,.028,.024)
+ oval(fur,0,1.88,-.242,.374,.246,.296)
+ oval(fur,.232,1.858,-.406,.119,.157,.117)
+ oval(fur,-.216,1.907,-.404,.125,.113,.135)
+ oval(fur,-.185,1.692,-.125,.111,.098,.086)
+ tail=new T.Group();bike.add(tail);tail.position.set(.04,1.02,.2)
+ mesh(tail,tailGeo,fur,0,0,0);ball(tail,fur,.065,.705,.94,.064,.064,.064)
  }else{
- R([0,2,-.31],[0,2.24,-.31],0x477e40,.04)
- oval(cream,0,1.973,-.551,.047,.064,.028)
+ R([0,2,-.31],[0,2.38,-.31],0x477e40,.04)
+ mesh(bike,band,gold,0,2.025,-.31)
+ for(let j=0;j<8;j++){
+ let a=j*Math.PI/4,x=.227*Math.sin(a),z=-.31+.227*Math.cos(a),h=j%2?.14:.21
+ mesh(bike,cone,gold,x,2.045+h*.5,z,.098,h,.098)
+ oval(0xffe697,x,2.045+h,z,.026,.026,.026)
+ }
+ for(let q of [-1,1])oval(0xc43b75,0,2.061,-.31+q*.268,.049,.069,.026)
+ oval(gold,0,1.478,-.432,.079,.079,.046)
+ oval(0xb73f85,0,1.478,-.476,.045,.046,.023)
+ cloak=new T.Group();bike.add(cloak);cloak.position.set(0,1.477,-.053)
+ for(let j=-4;j<=4;j++){
+ let x=j*.065,y=-.32+.006*j*j,z=.65-.009*j*j
+ let from=[j*.049,0,0],to=[x,y,z],p=new T.Vector3(...from),v=new T.Vector3(...to)
+ let fold=box(cloak,j%2?0x6e318c:0x8b42aa,...p.clone().lerp(v,.5).toArray(),.081,.06,p.distanceTo(v));fold.lookAt(v)
+ ball(cloak,gold,x,y,z,.055,.04,.045)
+ }
+ for(let s of [-1,1]){
+ let leaf=ball(cloak,gold,s*.057,-.094,.32,.05,.031,.122)
+ leaf.rotation.order='XZY';leaf.rotation.x=.46;leaf.rotation.y=-s*.61
+ }
+ oval(0xe7b456,0,1.46,-.095,.334,.084,.211)
  }
  if(!cat)for(let q of [-1,1])R([0,1.62,-.6],[q*.048,1.634,-.593],0x883e37,.013)
- box(bike,who===1?0x23545b:0x994428,0,1.275,.17,.408,.425,.205).rotation.x=-.48
+ if(!sprout){box(bike,who===1?0x23545b:0x994428,0,1.275,.17,.408,.425,.205).rotation.x=-.48
  box(bike,who===1?0x328675:0xef883b,0,1.25,.281,.34,.2,.085).rotation.x=-.48
- box(bike,cream,0,1.263,.334,.114,.039,.025)
+ box(bike,cream,0,1.263,.334,.114,.039,.025)}
  bike.traverse(o=>{o.castShadow=true;o.receiveShadow=true})
 }
 build()
@@ -285,9 +321,9 @@ key.position.set(3,6,-4);room.add(key,new T.HemisphereLight(0xfffbea,0xd0edea,1.
 key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.1,far:20});key.shadow.camera.updateProjectionMatrix();key.shadow.normalBias=.012
 mesh(room,new T.CylinderGeometry(1.32,1.36,.105,56),0xffffdf,0,-.054,0).receiveShadow=true
 mesh(room,new T.CylinderGeometry(1.345,1.31,.055,56),0x226654,0,-.133,0)
-const people=['Finn','Ruby','橘子','芽团'],vehicles=['山地','公路','复古','城市','BMX']
+const people=['Finn','Jane','墨墨','芽芽女王'],vehicles=['山地','公路','复古','城市','BMX']
 function refresh(){
- $('caption').textContent=['红发少年 Finn','红发少女 Ruby','橘猫 · 橘子','森林精灵 · 芽团'][who]+'  /  '+vehicles[ride]
+ $('caption').textContent=['红发少年 Finn','红发少女 Jane','黑白猫 · 墨墨 Momo','芽芽女王 Queen Yaya'][who]+'  /  '+vehicles[ride]
  for(let id of ['names','cycles'])Array.from($(id).children).forEach((el,i)=>el.setAttribute('aria-pressed',i===(id==='names'?who:ride)))
 }
 for(let [id,arr] of [['names',people],['cycles',vehicles]])arr.forEach((n,i)=>{
@@ -307,7 +343,7 @@ $('world').onpointermove=e=>{if(garage&&$('world').hasPointerCapture(e.pointerId
 if(location.hash==='#garage')showroom(true)
 function animate(t){
  requestAnimationFrame(animate)
- let dt=min(.13,(t-last)/1000);last=t;time+=dt;wind.value=time*2
+ let dt=min(.13,(t-last)/1000);last=t;time+=dt;wind.value=time*2;if(tail)tail.rotation.y=.21*sin(time*2+pos*.22);if(cloak)cloak.rotation.x=.045*sin(time*4)-speed*.025
  let target=mode===1?min(5,max(0,(index*16+2-pos)*1.4))+bonus:mode===2?5:mode===3?7:0
  speed+=(target-speed)*min(1,dt*3);bonus=max(0,bonus-3*dt)
  pos+=speed*dt
